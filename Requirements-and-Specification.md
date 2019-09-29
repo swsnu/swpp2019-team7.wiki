@@ -1,6 +1,6 @@
 # PillBox
 
-## 28/09/2019 version 0.0
+## 28/09/2019 version 0.0 <-- do we need this?
 
 ## Project Abstract
 
