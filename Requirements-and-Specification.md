@@ -48,5 +48,8 @@
 ## UI Requirements
 
 ## Revision History
-* Rev. 1.00. 2019-09-28
+* Rev.1 2019-09-28
     * initial version
+* Rev.2 2019-09-29
+    * added feature 1, as model form for our specification  
+    `TODO: add acceptance test for feature 1`
