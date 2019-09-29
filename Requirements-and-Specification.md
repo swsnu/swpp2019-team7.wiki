@@ -33,7 +33,7 @@
          extract any relevant text from the image,
          __THEN__ the user receives an alert dialog, instructing to **re-upload** an image.
       2. __WHEN__ the user clicks **'NO' button** in `Scenario v.`,  
-         __THEN__ the **image upload widget** appears back, along with **Sorry Message**
+         __THEN__ the **image upload widget** appears back, along with **sorry message**
 
 
   * Acceptance test:
