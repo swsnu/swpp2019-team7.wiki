@@ -10,10 +10,11 @@
 
 ## User Stories
 ### Major Feature 1: Label Parsing
-1. Title: Feature Name
-    * Actor: Someone
+    * Title: Label Parsing through OCR
+    * Actor: User, either authenticated user or those trying PillBox Label OCR service
     * Scenario:
-        * When someone does this, do that
+        1. An **image slot placeholder**, and **upload button** appears on the screen.
+        2. __WHEN__ the user either i) click on the **upload button**, or ii) drag an
         * When someone does that, do this
     * Exception: 
         * Exception a
