@@ -40,8 +40,38 @@
 
 ### Major Feature 2: Supplement Management
 ### Major Feature 3: Notification Management
-### Major Feature 4: Misc.
+  * Title: Receive Notification
+  * Actor: Authenticated User
+  * Scenario  
+      1. __WHEN__ a scheduled time in the supplement management section approaches the user  
+          - receives a web notification(popup) 
+          - with the text "Time to take the following items"
+          - And a list of supplements to take at the time, at the format of 
+            "*{Name} - {Count} {Unit of Count}" 
+            For Example, 
+            >
+            > 정관장홍삼 - 1 포
+            >
+            > 종합비타민 - 2 알 
+            >
+         
 
+          - And an OK button below the list
+      3. __WHEN__ the user clicks the OK button,  
+         __THEN__ the popup disappears
+
+  * Exception: 
+      1. __WHEN__ there are multiple items at the same time
+         __THEN__ the user receives an alert dialog, instructing to **re-upload** an image.
+      2. __WHEN__ the user clicks **'NO' button** in `Scenario v.`,  
+         __THEN__ the **image upload widget** appears back, along with **sorry message**
+
+
+  * Acceptance test:
+### Major Feature 4: Misc.
+  * Title: Notification Time Coalescing
+  * Title: KakaoTalk Notification
+  * Title: Notification Enable
 
 ## Iteration Plan
 
