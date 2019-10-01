@@ -60,7 +60,7 @@
          __THEN__ the title text is "Time to take the following supplement!"
     * Acceptance test:
         > TBD
-### Major Feature 4: Misc.
+### Major Feature 4: Settings and misc.
 1. Notification Time Coalescing
     * Actors: Registered user
     * Precondition: The user has to be registered and logged in
