@@ -38,7 +38,14 @@
 
   * Acceptance test:
 
-### Major Feature 2: Supplement Management
+### Major Feature 2: Supplement Data Management
+1. Save Pill Data In User's MyPage
+    * Actors: Registered User
+    * Precondition: The user has to be registered and the supplement data is extant in the **health supplement database**
+2. Delete or Edit Pill Data
+    * Actors: Registered User
+    * Precondition: 
+
 ### Major Feature 3: Notification Management
 1. Recieve Notification
     * Actors: Registered User
