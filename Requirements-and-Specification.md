@@ -45,7 +45,7 @@
     * Trigger: User clicks on the "save pill data" button after the uploaded photo is successfully scanned and pill data is fetched from the database
     * Scenario:
         1. __WHEN__ the user clicks on the "save pill data" button
-           __THEN__ the user is redirect to user page, where the pill data is added at the bottom of the list.
+           __THEN__ the user is redirected to user page, where the pill data is added at the bottom of the list.
     * Exception:
         1. __WHEN__ the user tries to add more pill data to the user page when the storage is already full
            __THEN__ the user receives an alert dialog which says that the user should delete some pill data.
@@ -62,8 +62,6 @@
            __THEN__ the user receives a popup which reads "Delete this data?" with two buttons underneath that reads "Yes" and "No" respectively.
         2. __WHEN__ the user clicks on the "Yes" button
            __THEN__ the pill data is deleted from the list.
-        3. __WHEN__ the user clicks on the "No" button
-           __THEN__ the popup disappears.
     * Exceptions: None
     * Acceptance test: 
 
@@ -139,6 +137,12 @@
         __AND THEN__ Nothing happens
     * Acceptance Test:
         > TBD
+
+### Minor Feature 1: User Account Settings
+1. Change User Login Data(ID, PW)
+2. Change User Name
+3. Change User Email address
+//To be added
 
 ## Iteration Plan
 
