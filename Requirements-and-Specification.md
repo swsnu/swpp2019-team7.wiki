@@ -39,12 +39,35 @@
   * Acceptance test:
 
 ### Major Feature 2: Supplement Data Management
-1. Save Pill Data In User's MyPage
+1. Save Retrieved Pill Data In User Page
     * Actors: Registered User
-    * Precondition: The user has to be registered and the supplement data is extant in the **health supplement database**
+    * Precondition: The user has to be registered and has finished retrieving correct data from the database.
+    * Trigger: User clicks on the "save pill data" button after the uploaded photo is successfully scanned and pill data is fetched from the database
+    * Scenario:
+        1. __WHEN__ the user clicks on the "save pill data" button
+           __THEN__ the user is redirect to user page, where the pill data is added at the bottom of the list.
+    * Exception:
+        1. __WHEN__ the user tries to add more pill data to the user page when the storage is already full
+           __THEN__ the user receives an alert dialog which says that the user should delete some pill data.
+        2. __WHEN__ the user adds pill data which is already stored in the user page
+           __THEN__ the user receives an alert dialog which says that the data is redundant.
+    * Acceptance test: 
+    
 2. Delete or Edit Pill Data
     * Actors: Registered User
-    * Precondition: 
+    * Precondition: The user has to be registered and there are preexisting pill data stored in the user page
+    * Scenario: 
+        1. __WHEN__ the user clicks on the "Delete pill data" button which exists for every component on the list
+           __THEN__ the user receives a popup which reads "Delete this data?" with two buttons underneath that reads "Yes" and "No" respectively.
+        2. __WHEN__ the user clicks on the "Yes" button
+           __THEN__ the pill data is deleted.
+        3. __WHEN__ the user clicks on the "No" button
+           __THEN__ the popup disappears.
+        4. __WHEN__ the user clicks on the "Edit pill data" button which exists for every component on the list
+           __THEN__ the user receives a popup which reads "Make sure you are well-informed enough to edit pill-data". The user is then redirected to the "/pills/:id/edit" page.
+    * Exceptions: 
+    * Acceptance test: 
+      
 
 ### Major Feature 3: Notification Management
 1. Recieve Notification
