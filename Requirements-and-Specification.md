@@ -53,21 +53,19 @@
            __THEN__ the user receives an alert dialog which says that the data is redundant.
     * Acceptance test: 
     
-2. Delete or Edit Pill Data
+2. Delete Pill Data
     * Actors: Registered User
     * Precondition: The user has to be registered and there are preexisting pill data stored in the user page
+    * Trigger: User clicks on "Delete pill data" button which exists for every component on the list
     * Scenario: 
-        1. __WHEN__ the user clicks on the "Delete pill data" button which exists for every component on the list
+        1. __WHEN__ the user clicks on the "Delete pill data"
            __THEN__ the user receives a popup which reads "Delete this data?" with two buttons underneath that reads "Yes" and "No" respectively.
         2. __WHEN__ the user clicks on the "Yes" button
            __THEN__ the pill data is deleted.
         3. __WHEN__ the user clicks on the "No" button
            __THEN__ the popup disappears.
-        4. __WHEN__ the user clicks on the "Edit pill data" button which exists for every component on the list
-           __THEN__ the user receives a popup which reads "Make sure you are well-informed enough to edit pill-data". The user is then redirected to the "/pills/:id/edit" page.
-    * Exceptions: 
+    * Exceptions: None
     * Acceptance test: 
-      
 
 ### Major Feature 3: Notification Management
 1. Recieve Notification
