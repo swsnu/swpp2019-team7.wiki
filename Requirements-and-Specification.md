@@ -1,9 +1,10 @@
+
 # PillBox
 
 ## 29/09/2019 version 0.1
 
 ## Project Abstract
-PillBox is a supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. To begin with, having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is also stressful, since the information is written in tiny letters. We identify these burdens and provide automatic reading/notification generating features to relieve users of this stress. PillBox is a simple yet effective concept that provides solutions to real life problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
+__PillBox__ is a supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading/notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
 
 ## Customer
 * Generally, we expect people taking supplements to use this application to aid their everyday life
@@ -11,7 +12,13 @@ PillBox is a supplement managing application that helps people manage their heal
 * This target customer, and the fact that PillBox strives for a simpler supplement management, poses a goal of making the application as simple and intuitive as possible. 
 
 ## Competitive Landscape
-There are many applications that aid medicine and supplement management. (Example, from proposal)  However, these applications require more tasks from users, causing, not relieving, stress. Users still have to find out the expiration date and medication instructions on their own, having to squint through tiny letters in  labels. After doing so, they would have to input the period(twice a day, etc) one by one, which acts as barriers to entry. PillBox provides a one-stop solution to this problem. With just a single picture of the product's label, the application identifies medication information, expiration date through OCR and automatically generates notifications with this information. This greatly lowers the barriers and makes PillBox a much more attractive choice among other applications.
+There are many applications that aid medicine and supplement management. MyTheraphy and MedControl are Million+ applications.  However, these applications commonly require users to perform certain tasks, which cause more agitation. We identify such tasks and propose solutions as follows:
+* Users have to find out the expiration date and medication instructions on their own, having to squint through tiny letters in  labels. 
+	* __PillBox__ provides an OCR feature which takes the label of the supplement and parses necessary info.
+* Users have to input the supplement name and medication schedule one by one, which is cumbersome. 
+	* From the parsed information __PillBox__ automatically generates notification schedules
+
+We believe the above solutions will greatly lower barriers to entry of the application. They are concrete, achievable solutions that will make __PillBox__ a much more attractive solution compared to others.
 
 
 ## User Stories
@@ -96,7 +103,35 @@ There are many applications that aid medicine and supplement management. (Exampl
            __THEN__ the pill data is deleted from the list.
     * Exceptions: None
     * Acceptance test: 
+```
+ Feature: Enable Notifications
+    As a PillBox user who registered my supplements
+    I want to recieve notifications/stop recieving notifications
+    
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the user clicks on 'off'
+    Then the switch highlights 'off'
+    And no notification will be sent
+ 
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'off'
+    And the user clicks on 'on'
+    Then the switch highlights 'on'
+    And notifications will be sent at the predefined time(Major feature 3 is enabled)
+ 
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'off'
+    And the user clicks on 'off'
+    Then nothing happens
+    
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the user clicks on 'on'
+    Then nothing happens
+    
 
+```
 ### Major Feature 3: Notification Management
 1. Recieve Notification
     * Actors: Registered User
@@ -104,39 +139,65 @@ There are many applications that aid medicine and supplement management. (Exampl
     * Trigger: The preregistred medication notification time approaches
     * Scenario
         1. __WHEN__ a scheduled time in the supplement management section approaches
-           __THEN__ the user recieves a web notification which,  
+           __THEN__ the user recieves a Chrome Notification which,  
                1. Has a text "Time to take the following supplements!"
-               2. And below it a list of supplements at the format of "*{Name} - {Count} {Unit of Count}"  
-                  For example, 
+               2. And below it a list of supplements at the format of 
+           * {Name} - {Count} {Unit of Count}"  
+           *  For example, 
                  > 정관장홍삼 - 1 포  
                  > 종합비타민 - 2 알 
-               3. And an OK button below the list
+             3. And an OK button below the list
         2. __WHEN__ the user clicks the OK button,  
            __THEN__ the popup disappears
     * Exception: 
         1. __WHEN__ there is only one supplement to be taken
          __THEN__ the title text is "Time to take the following supplement!"
+      __WHEN__ There is no notification to be sent __THEN__ nothing happens and no notification is sent
+      
     * Acceptance test:
-        > TBD
+```
+ Feature: Recieve Notification
+    As a PillBox user who registered my supplements
+    I want to recieve notifications when the time comes
+    
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:01, 20:01}
+	    * 오메가-3, 2알, {12:02}
+    And it becomes 12:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     종합비타민 2알"
+	
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:00, 20:01}
+	    * 오메가-3, 2알, {12:02}
+    And it becomes 12:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     정관장홍삼, 1포  
+	     종합비타민, 2알"
+ 
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:00, 20:01}
+	    * 오메가-3, 2알, {12:02}
+    And it becomes 12:04
+    Then nothing will happen
+ 
+ Scenario:
+	 When the user has no registered supplements
+	 Then nothing will happen
+ ```
+ 
 ### Major Feature 4: Notification Customization Setting
-1. Notification Time Coalescing
-    * Actors: Registered user
-    * Precondition: The user has to be registered and logged in
-    * Trigger: User clicks on the "Settings" button
-    * Scenario:
-        1. Among other options, there is an option titled "Time Coalescing" and an on/off switch at the right
-        2. __WHEN__ the switch is marked "on" __AND__ the user clicks on the switch  
-           __THEN__ the switch is marked "off"  
-           __AND THEN__ notifications are sent every hour. The alarms show all of the supplement notifications to be sent within the hour, with the same list format as Major feature 3-1. 
-        3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch  
-           __THEN__ the switch is marked "on"  
-           __AND THEN__ each notifications are sent at the time shown at major feature 2.  
-    * Exceptions:  
-        __WHEN__ the option is enabled __AND__ there is no notification to be sent within the hour  
-        __THEN__ no notification is sent
-    * Acceptance test:
-        > TBD
-2. Notification Enable
+1. Enable Notifications
     * Actors: Registered user
     * Precondition: The user has to be registered and logged in
     * Trigger: User clicks on the "Settings" button
@@ -147,28 +208,195 @@ There are many applications that aid medicine and supplement management. (Exampl
            __AND THEN__ no notifications are sent, even when the time to send notifications approaches
         3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch
            __THEN__ the switch is marked "on"
-           __AND THEN__ notifications are sent, by the time defined by large feature 3.
+           __AND THEN__ notifications are sent, by the time defined by major feature 3.
     * Exceptions:
-      __WHEN__ The user has never modified this option __THEN__ the default is set to "on"  
-      __WHEN__ There is no notification to be sent __THEN__ nothing happens and no notification is sent
+     1.  __WHEN__ The user has never modified this option __THEN__ the default is set to "on"  
+     2. __WHEN__ "on" is set and the user clicks at "on" __THEN__ nothing happens. Same vice versa
     * Acceptance test:
-        > TBD
+```
+ Feature: Enable Notifications
+    As a PillBox user who registered my supplements
+    I want to decide whether I want to recieve notifications
+    
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the user clicks on 'off'
+    Then the switch highlights 'off'
+    And no notification will be sent
+ 
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'off'
+    And the user clicks on 'on'
+    Then the switch highlights 'on'
+    And notifications will be sent at the predefined time(Major feature 3 is enabled)
+ 
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'off'
+    And the user clicks on 'off'
+    Then nothing happens
+    
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the user clicks on 'on'
+    Then nothing happens
+    
+ ```
+ 2. Notification Interval Setting
+    * Actors: Registered user
+    * Precondition: The user has to be registered and logged in
+    * Trigger: User clicks on the "Settings" button
+    * Scenario:
+        1. Among other options, there is an option titled "Enable Notification Intervals" and an on/off switch at the right
+        2. __WHEN__ the switch is marked "on" __AND__ the user clicks on the switch  
+           __THEN__ the switch is marked "off"  
+           __AND THEN__ notifications are sent every hour. The alarms show all of the supplement notifications to be sent within the hour, with the same list format as Major feature 3-1. 
+        3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch  
+           __THEN__ the switch is marked "on"  
+           __AND THEN__ each notifications are sent at the time shown at major feature 2.  
+    * Exceptions:  
+        __WHEN__ the option is enabled __AND__ there is no notification to be sent within the hour  
+        __THEN__ no notification is sent
+        __WHEN__ the option is disabled __between__ intervals
+        __THEN__ no notification is sent within the interval
+        __AND THEN__ notifications are sent from the __next__ interval with the feature turned off
+    * Acceptance test:
+```
+ Feature: Notification Interval Setting
+    As a PillBox user who registered my supplements
+    I want to recieve notifications once every 4 hours
+    
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:30, 19:15}
+	    * 오메가-3, 2알, {13:30}
+	And the switch is marked "off" 
+    And it becomes 12:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     정관장홍삼 1포"
+    And it becomes 12:30
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     종합비타민 2알"
+    And it becomes 13:30
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     오메가-3 2알"
+	
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:30, 19:15}
+	    * 오메가-3, 2알, {13:30}
+	And the switch is marked "on" 
+    And it becomes 12:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     정관장홍삼 1포  
+	     종합비타민 2알  
+	     오메가-3 2알"
+    And it becomes 12:30
+    Then nothing happens
+    And it becomes 13:30
+    Then nothing happens
+	
+ 
+ Scenario:
+    When the user's registered supplements are 
+	    * 정관장홍삼, 1포, {08:00, 12:00, 19:00}
+	    * 종합비타민, 2알, {12:30, 19:15}
+	    * 오메가-3, 2알, {13:30}
+	And the switch is marked "on" 
+    And it becomes 12:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     정관장홍삼 1포  
+	     종합비타민 2알  
+	     오메가-3 2알"
+    And the user marks the switch "off" 
+    And it becomes 12:30
+    Then nothing happens
+    And it becomes 13:30
+    Then nothing happens
+	And it becomes 19:00
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     정관장홍삼 1포"
+	And it becomes 19:15
+    Then the user will recieve a Chrome Notification
+    With the text 
+	    "Time to take the following supplement!  
+	     종합비타민 2알"
+	
+ 
+ Scenario:
+	 When the user has no registered supplements
+	 Then nothing will happen
+ ```
+
 3. KakaoTalk Notification
     * Actors: Registered user
     * Precondition: The user has to be registered and logged in
     * Trigger: User clicks on the "Settings" button
     * Scenario:
-        1. Among other options, there is an option titled "KakaoTalk Notifications"
-        2. __WHEN__ the user clicks on the option
-           __THEN__ the KakaoTalk API is loaded
-           __AND THEN__ notifications are sent through the KakaoTalk API
+        1. Among other options, there is an option titled "KakaoTalk Notifications" and an on/off switch at the right
+        2. __WHEN__ the switch is marked "on" __AND__ the user clicks on the switch  
+            __THEN__ the switch is marked "off"
+            __AND THEN__ notifications are sent through Major Feature 3
+        3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch
+            __THEN__ the switch is marked "on"
+            __AND THEN__ Notifications are sent through the KakaoTalk API
     * Exceptions:
-        __WHEN__ The user quits during KakaoTalk registration __OR__   
-        __WHEN__ The KakaoTalk API quits due to invalid KakaoTalk ID, etc.  
-        __THEN__ A popup appears with the message "KakaoTalk Registration Failed!"
-        __AND THEN__ Nothing happens
-    * Acceptance Test:
-        > TBD
+		1. __WHEN__ The user didn't register phone number __AND__ the switch is marked "off" __AND__ the user clicks the switch
+        __THEN__ A popup appears with the message "Need to input phone number!"
+	        * __AND THEN WHEN__ the user clicks on "OK" from the popup 
+		        __THEN__ The user is redirected to Minor Feature 2
+			* __OR WHEN__ the user clicks on "Cancel" from the popup
+		        __THEN__ The popup closes __AND__ nothing happens(switch is set to "off")  
+		2. __WHEN__ The switch is set to "on" __AND__ KakaoTalk notification send fails
+			__THEN__ The switch is set to "off"
+			__AND THEN__ Notifications are sent through Feature 3.
+		4. __WHEN__ The user has never modified this option __THEN__ the default is set to "off"  
+		5. __WHEN__ "on" is set and the user clicks at "on" __THEN__ nothing happens. Same vice versa
+  
+	 * Acceptance Test:
+```
+ Feature: Enable KakaoTalk Notifications
+    As a PillBox user who registered my supplements
+    I want to recieve notifications through KakaoTalk
+    
+ Scenario:
+    When the switch (next to "Enable KakaoTalk Notifications") is set to 'on'
+    And the user clicks on 'off'
+    Then the switch highlights 'off'
+    And notifications will be sent through Chrome Notification
+ 
+ Scenario:
+    When the switch (next to "Enable KakaoTalk Notifications") is set to 'off'
+    And the user clicks on 'on'
+    Then the switch highlights 'on'
+    And notifications will be sent through KakaoTalk Notification API
+ 
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the KakaoTalk Notification API fails to send
+    Then the switch highlights 'off'
+    And notifications will be sent through Chrome Notification
+    
+ Scenario:
+    When the switch (next to "Enable Notifications") is set to 'on'
+    And the user clicks on 'on'
+    Then nothing happens
+    
+ ```
+
 
 ### Minor Feature 1: User Authentication
 1. User Sign in / Sign up
@@ -263,18 +491,18 @@ There are many applications that aid medicine and supplement management. (Exampl
 
 
 ## Revision History
-* Rev.0.1.1 2019-09-28
+* Rev.0.0.1 2019-09-28
     * initial version
-* Rev.0.1.2 2019-09-29
+* Rev.0.0.2 2019-09-29
     * added feature 1, as model form for our specification  
-    `TODO: add acceptance test for feature 1`
-* Rev.0.1.3 2019-09-29
+* Rev.0.0.3 2019-09-29
     * added feature 3, and supplementary features
-    `TODO: add acceptance tests`
-* Rev.0.1.4 2019-10-03
+* Rev.0.0.4 2019-10-03
     * added feature 2, and introduced a minor feature 1
-    `TODO: add acceptance tests and fill in minor feature 1`
-* Rev.0.1.5 2019-10-03
+* Rev.0.0.5 2019-10-03
     * added minor feature 1
-* Rev.0.1.6 2019-10-03
+* Rev.0.0.6 2019-10-03
     * added acceptance test for major feature 1 / minor feature 1
+* Rev.0.0.7 2019-10-04
+    * added acceptance test for major feature 3,4 
+    * added abstract, customer, competitive environment anaysis
