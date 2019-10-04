@@ -3,7 +3,7 @@
 ## 29/09/2019 version 0.1
 
 ## Project Abstract
-PillBox is a supplement managing application that helps people manage their supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. To begin with, having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is also stressful, since the information is written in tiny letters. We identify these burdens and provide automatic reading/notification generating features to relieve users of this stress. PillBox is a simple yet effective concept that provides solutions to real life problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
+PillBox is a supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. To begin with, having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is also stressful, since the information is written in tiny letters. We identify these burdens and provide automatic reading/notification generating features to relieve users of this stress. PillBox is a simple yet effective concept that provides solutions to real life problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
 
 ## Customer
 * Generally, we expect people taking supplements to use this application to aid their everyday life
