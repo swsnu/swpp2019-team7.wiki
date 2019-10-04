@@ -40,6 +40,10 @@ There are many applications that aid medicine and supplement management. (Exampl
            __THEN__ the user receives an alert dialog, instructing to **re-upload** an image.
         2. __WHEN__ the user clicks **'NO' button** in `Scenario v.`,  
            __THEN__ the **image upload widget** appears back, along with **sorry message**
+        3. __WHEN__ the OCR API did extract text from the image, but could not match any health
+           supplement in DB from the text,
+           __THEN__ the user receives an alert dialog, indicating that the uploaded commodity
+           is not supported in current service
 
 
     * Acceptance test:
