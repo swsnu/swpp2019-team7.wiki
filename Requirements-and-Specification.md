@@ -144,7 +144,32 @@ There are many applications that aid medicine and supplement management. (Exampl
     * Acceptance Test:
         > TBD
 
-### Minor Feature 1: User Account Settings
+
+
+### Minor Feature 1: User Authentication
+1. User Sign in / Sign up
+    * Actors: Anyone including both the registered users, and the unregistered users
+    * Precondition: None
+    * Trigger: User clicks on the "Login" button in header in the landing page
+    * Scenario:
+        1. __WHEN__ the user clicks on the "Login" button, __THEN__ a "Sign-in" widget  
+           pops up, which includes  
+               - Login form (Email and Password input)
+               - Anchor tag with text "Not registered? Sign up!"
+        2. __WHEN__ the user types in the correct email and password, and then clicks  
+           on the "OK" button, __THEN__ the user is redirected to his/her supplement  
+           data page.
+        3. __WHEN__ the user types in the wrong email or password, and then clicks on  
+           the "OK" button, __THEN__ an error message indicating that login failed, comes  
+           up below the "OK" button.
+        4. __WHEN__ the user clicks on the "Sign-up" anchor tag, __THEN__ the "Sign-in"  
+           widget transitions to "Sign-up" widget, which includes
+               - Sign-up form (Email, Password, Name input)
+               - Confirm button
+        5. __WHEN__ the user types in an email and password, 
+
+
+### Minor Feature 2: User Account Settings
 1. Change User Login Data(ID, PW)
 2. Change User Name
 3. Change User Email address
