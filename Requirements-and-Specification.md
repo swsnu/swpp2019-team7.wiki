@@ -205,6 +205,51 @@ There are many applications that aid medicine and supplement management. (Exampl
 
         __THEN__ the user is not signed up to the service, and an alert indicating that the text
         typed in was invalid, will come out.
+    * Acceptance test:
+ ```
+ Feature: User Sign In / Sign Up
+    As a PillBox user or one who want to use the service in the future,
+    I want to be registrated in the service
+    
+ Scenario:
+    When the user clicks on the Login button (in the header)
+    Then the sign-in widget pops up
+    And the widget contains email input
+    And the widget contains password input
+    And the widget contains ok button
+    And the widget contains anchor tag with text "Not registered? Sign up!"
+ 
+ Scenario:
+    When the user types in email and password, and push ok button
+    Given the typed email and password is correct
+    Then the user is redirected to his/her supplement management page
+    
+ Scenario:
+    When the user types in email and password, and push ok button
+    Given the typed email and password is wrong
+    Then an error message indicating wrong email/password comes out
+    And the sign-in widget holds still
+    
+ Scenario:
+    When the user clicks on the anchor tag
+    Then the sign-in widget changes into sign-up widget
+    And the widget contains email input
+    And the widget contains password input
+    And the widget contains name input
+    And the widget contains confirm button
+    
+ Scenario:
+    When the user types in email, password and name, and then push confirm button
+    Given the typed email and password satisfies condition a and b
+    Then the user is registered to PillBox DB
+    And the user is redirected to his/her supplement management page
+    
+ Scenario:
+    When the user types in email, password and name, and then push confirm button
+    Given the typed email or password does not satisfies condition a and b
+    Then the user is not registered to PillBox DB
+    And an alert indicating wrong condition comes out
+ ```
 
 ### Minor Feature 2: User Account Settings
 1. Change User Login Data(ID, PW)
