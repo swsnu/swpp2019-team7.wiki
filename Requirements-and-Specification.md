@@ -3,10 +3,16 @@
 ## 29/09/2019 version 0.1
 
 ## Project Abstract
+PillBox is a supplement managing application that helps people manage their supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. To begin with, having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is also stressful, since the information is written in tiny letters. We identify these burdens and provide automatic reading/notification generating features to relieve users of this stress. PillBox is a simple yet effective concept that provides solutions to real life problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
 
 ## Customer
+* Generally, we expect people taking supplements to use this application to aid their everyday life
+* Specifically, we expect people having a hard time remembering their supplement or reading information from labels to offload their burden on this application. This, combined with the fact that the application is a supplement managing application, leads us to target a relatively older generation, most likely people in their 4~50s.
+* This target customer, and the fact that PillBox strives for a simpler supplement management, poses a goal of making the application as simple and intuitive as possible. 
 
 ## Competitive Landscape
+There are many applications that aid medicine and supplement management. (Example, from proposal)  However, these applications require more tasks from users, causing, not relieving, stress. Users still have to find out the expiration date and medication instructions on their own, having to squint through tiny letters in  labels. After doing so, they would have to input the period(twice a day, etc) one by one, which acts as barriers to entry. PillBox provides a one-stop solution to this problem. With just a single picture of the product's label, the application identifies medication information, expiration date through OCR and automatically generates notifications with this information. This greatly lowers the barriers and makes PillBox a much attractive choice among other applications.
+
 
 ## User Stories
 ### Major Feature 1: Label Parsing
