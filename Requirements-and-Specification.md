@@ -7,7 +7,7 @@ PillBox is a supplement managing application that helps people manage their heal
 
 ## Customer
 * Generally, we expect people taking supplements to use this application to aid their everyday life
-* Specifically, we expect people having a hard time remembering their supplement or reading information from labels to offload their burden on this application. This, combined with the fact that the application is a supplement managing application, leads us to target a relatively older generation, most likely people in their 4~50s.
+* Specifically, we expect people having a hard time remembering their supplement or reading information from labels to offload their burden on this application. This, combined with the fact that PillBox is a supplement managing application, leads us to target a relatively older generation, most likely people in their 4~50s.
 * This target customer, and the fact that PillBox strives for a simpler supplement management, poses a goal of making the application as simple and intuitive as possible. 
 
 ## Competitive Landscape
