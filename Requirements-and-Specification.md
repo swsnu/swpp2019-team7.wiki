@@ -45,7 +45,31 @@ There are many applications that aid medicine and supplement management. (Exampl
 
 
     * Acceptance test:
-
+ ```
+ Feature: Label Parsing through OCR
+    As a health-supplement taker,
+    I want to easily get useful information on pill box labels
+    
+ Scenario:
+    When the user clicks on the upload button and uploads image of a pill container
+    Given that the information about the uploaded supplement is in DB
+    Then a pop-up with a health-supplement commodity data is shown to user
+    And the health-supplement data should match that of the uploaded image
+    And the data contain the supplement's name
+    And the data contain the supplement's dosage information
+    And the popup contain the image uploaded by the user
+    
+ Scenario:
+    When the user clicks on the upload button and uploads image of a pill container
+    Given that the information about the uploaded supplement is NOT in DB
+    Then a pop-up comes out and indicates that PillBox does not support the uploaded supplement
+    
+ Scenario:
+    When the information retrieval is over,
+    Given that the user checks NO in the result pop-up
+    Then the image upload widget comes back on sight
+    And the widget contains sorry message
+ ```
 ### Major Feature 2: Supplement Data Management
 1. Save Retrieved Pill Data In User Page
     * Actors: Registered User
