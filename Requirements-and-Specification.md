@@ -203,3 +203,5 @@ There are many applications that aid medicine and supplement management. (Exampl
 * Rev.0.1.4 2019-10-03
     * added feature 2, and introduced a minor feature 1
     `TODO: add acceptance tests and fill in minor feature 1`
+* Rev.0.1.5 2019-10-03
+    * added minor feature 2
