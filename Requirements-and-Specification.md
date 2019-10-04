@@ -144,7 +144,6 @@ There are many applications that aid medicine and supplement management. (Exampl
     * Acceptance Test:
         > TBD
 
-
 ### Minor Feature 1: User Authentication
 1. User Sign in / Sign up
     * Actors: Anyone including both the registered users, and the unregistered users
@@ -174,11 +173,10 @@ There are many applications that aid medicine and supplement management. (Exampl
         alert indicating that the user hasn't typed in necessary information pops up.  
         __WHEN__ the user types in some text on every input area during Sign-up, but does not
         satisfy any of the following conditions,  
-        
         1. Text in email-input should be in a form of valid email address. 
         2. Text in password-input should be at least 8-letters long, and should include at least
         one alphabet and one digit.
-        
+
         __THEN__ the user is not signed up to the service, and an alert indicating that the text
         typed in was invalid, will come out.
 
