@@ -1,4 +1,5 @@
 
+
 # PillBox
 
 ## 29/09/2019 version 0.1
@@ -249,10 +250,16 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         1. Among other options, there is an option titled "Enable Notification Intervals" and an on/off switch at the right
         2. __WHEN__ the switch is marked "on" __AND__ the user clicks on the switch  
            __THEN__ the switch is marked "off"  
-           __AND THEN__ notifications are sent every hour. The alarms show all of the supplement notifications to be sent within the hour, with the same list format as Major feature 3-1. 
-        3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch  
+           __AND THEN__ notifications are sent every 4 hours. Any notifications within a 4 hour period are sent at the beginning of the interval.
+           > If there are notifications to be sent at 12:30, 12:45, 14:00, and 15:30, when the feature is enabled only 1 notification will be sent at 12:00. 
+			>The notification will contain the supplement information of all notifications from 12:00 to 15:59
+
+ 
+
+
+	   3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch  
            __THEN__ the switch is marked "on"  
-           __AND THEN__ each notifications are sent at the time shown at major feature 2.  
+           __AND THEN__ each notifications are sent at the time saved at major feature 2.  
     * Exceptions:  
         __WHEN__ the option is enabled __AND__ there is no notification to be sent within the hour  
         __THEN__ no notification is sent
@@ -260,6 +267,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         __THEN__ no notification is sent within the interval
         __AND THEN__ notifications are sent from the __next__ interval with the feature turned off
     * Acceptance test:
+
 ```
  Feature: Notification Interval Setting
     As a PillBox user who registered my supplements
