@@ -509,20 +509,20 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     * Trigger: User clicks on the "Account Setting" tab on the left bar of User Page
     * Scenario: 
         1. __WHEN__ the user clicks on the "Account Setting" on the left bar, __THEN__ the user is redirected to the "Account Setting" page, which shows the following fields:
-        -Current Email
-        -New Email input form
-        -Current PW input form
-        -New PW input form
-        -Confirm New PW input form
-        -Current Name
-        -New Name
-        -Confirm Changes button
+            1. Current Email
+            2. New Email input form
+            3. Current PW input form
+            4. New PW input form
+            5. Confirm New PW input form
+            6. Current Name
+            7. New Name
+            8. Confirm Changes button
         2. __WHEN__ the user types in a new valid email and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "Changes confirmed!" and is redirected to "My Pills" page.
         3. __WHEN__ the user types in the 'original password', the 'new password', and the 'confirm new password' fields correctly, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "Changes confirmed!" and is redirected to "My Pills" page.
         4. __WHEN__ the user types in anything he or she wants in the 'New Name' field, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup saying "Changes confirmed!" and is redirected to "My Pills" page with the user name changed.
     * Exceptions
         1. __WHEN__ the user types in a non-valid email and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "New Email is not valid" and the popup disappears. Next to the 'New Email input form' a 'X' icon will appear. Hovering the mouse over the icon will tell what the conditions for a valid email address are.
-        2. __WHEN__ the user misinputs any of the 'original password', the 'new password', and the 'confirm new password' fields, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup with a error message depending on which field is wrong. It is either "Original password is wrong", "The new password is not valid. Password should be at least 8-letters long, and should include at least one alphabet and one digit.", or "Confirm Password does not match the new Password". Then the popup message disappears and next to the wrong fields a 'X' icon will appear. Hovering the mouse over the icon will tell what the conditions for each fields are.
+        2. __WHEN__ the user misinputs any of the 'original password', the 'new password', or the 'confirm new password' fields, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup with a error message depending on which field is wrong. It is either "Original password is wrong", "The new password is not valid. Password should be at least 8-letters long, and should include at least one alphabet and one digit.", or "Confirm Password does not match the new Password". Then the popup message disappears and next to the wrong fields a 'X' icon will appear. Hovering the mouse over the icon will tell what the conditions for each fields are.
         
     * Acceptance Test
  ```
