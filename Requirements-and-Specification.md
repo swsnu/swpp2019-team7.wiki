@@ -103,10 +103,17 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     Then the user will be redirected to the user page
     And the health-supplement data will be added to the supplement list with a photo, pill name, manufacturer, and schedule
 
+ Scenario:
     When the user clicks on the "Save" button after information retrieval is over
     Given that the user has not signed in
     Then the user will be redirected to a Login/SignUp page
     And the user can choose whether to make a new account or login to a pre-existing account
+
+ Scenario:
+    When the user clicks on the "Add Pills" button after logging in
+    Given that the user's storage is already full (e.g. 20 pills)
+    Then an alert dialog pops up saying "Your pill list is full. Please delete a pill"
+    And the alert dialog disappears without anything happening.
  ```
     
 2. Delete Pill Data
