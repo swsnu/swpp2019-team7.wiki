@@ -146,9 +146,8 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     When the user clicks the 'No' button
     Given that the 'Delete this data?' popup pops up,
     Then the popup disappears, without any changes.
-    
-
 ```
+
 ### Major Feature 3: Notification Management
 1. Recieve Notification
     * Actors: Registered User
@@ -351,7 +350,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	And it becomes 19:00
     Then the user will recieve a Chrome Notification
     With the text 
-	    "Time to take the following supplement!  
+	    "Time to take the following supplement!
 	     정관장홍삼 1포"
 	And it becomes 19:15
     Then the user will recieve a Chrome Notification
@@ -504,11 +503,34 @@ We believe the above solutions will greatly lower barriers to entry of the appli
  ```
 
 ### Minor Feature 2: User Account Settings
-1. Change User Login Data(ID, PW)
-2. Change User Name
-3. Change User Email address
-//To be added
-
+1. Change User Data(Email, PW, Name)
+    * Actors: Registered users
+    * Precondition: User should have logged in already
+    * Trigger: User clicks on the "Account Setting" tab on the left bar of User Page
+    * Scenario: 
+        1. __WHEN__ the user clicks on the "Account Setting" on the left bar, __THEN__ the user is redirected to the "Account Setting" page, which shows the following fields:
+        -Current Email
+        -New Email input form
+        -Current PW input form
+        -New PW input form
+        -Confirm New PW input form
+        -Current Name
+        -New Name
+        -Confirm Changes button
+        2. __WHEN__ the user types in a new valid email and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "Changes confirmed!" and is redirected to "My Pills" page.
+        3. __WHEN__ the user types in a non-valid email and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "New Email is not valid" and the popup disappears. Next to the 'New Email input form' a 'X' icon will appear. Hovering the mouse over the icon will tell what the conditions for a valid email address are.
+        4. __WHEN__ the user types in the 'original password', the 'new password', and the 'confirm new password' fields correctly, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup "Changes confirmed!" and is redirected to "My Pills" page.
+        5. __WHEN__ the user misinputs any of the 'original password', the 'new password', and the 'confirm new password' fields, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup with a error message depending on which field is wrong. It is either "Original password is wrong", "The new password is not valid. Password should be at least 8-letters long, and should include at least one alphabet and one digit.", or "Confirm Password does not match the new Password". Then the popup message disappears and next to the wrong fields a 'X' icon will appear. Hovering the mouse over the icon will tell what the conditions for each fields are.
+        6. __WHEN__ the user types in anything he or she wants in the 'New Name' field, and clicks on the "Confirm Changes" button, __THEN__ the user gets a popup saying "Changes confirmed!" and is redirected to "My Pills" page with the user name changed.
+    * Acceptance Test
+ ```
+ Feature: Change User Data
+    As a PillBox user with an account, 
+    I want to change my login data or my name
+    
+ Scenario:
+ 
+```
 ## Iteration Plan
 
 ## UI Requirements
