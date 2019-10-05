@@ -49,6 +49,8 @@ We believe the above solutions will greatly lower barriers to entry of the appli
            supplement in DB from the text,
            __THEN__ the user receives an alert dialog, indicating that the uploaded commodity
            is not supported in current service
+        4. __WHEN__ the user (who is logged in) clicks on cancel button after the information is retrieved,  
+           __THEN__ the user is redirected back to his/her own supplement data management page
 
 
     * Acceptance test:
