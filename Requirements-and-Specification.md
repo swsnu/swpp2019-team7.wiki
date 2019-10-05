@@ -87,7 +87,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         1. __WHEN__ the user clicks on the "save pill data" button
            __THEN__ the user is redirected to user page, where the pill data is added at the bottom of the list.
     * Exception:
-        1. __WHEN__ the user tries to add more pill data to the user page when the storage is already full
+        1. __WHEN__ the user tries to add more pill data using the "Add Pills" button in the user page when the storage is already full (e.g. Maximum 20 pills)
            __THEN__ the user receives an alert dialog which says that the user should delete some pill data.
         2. __WHEN__ the user adds pill data which is already stored in the user page
            __THEN__ the user receives an alert dialog which says "Pill-Data already stored".
@@ -506,7 +506,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 * Rev.0.0.3 2019-09-29
     * added feature 3, and supplementary features
 * Rev.0.0.4 2019-10-03
-    * added feature 2, and introduced a minor feature 1
+    * added feature 2, and introduced minor feature 2
 * Rev.0.0.5 2019-10-03
     * added minor feature 1
 * Rev.0.0.6 2019-10-03
@@ -514,3 +514,6 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 * Rev.0.0.7 2019-10-04
     * added acceptance test for major feature 3,4 
     * added abstract, customer, competitive environment anaysis
+* Rev.0.0.8 2019-10-05
+    * added acceptance test for major feature 2
+    * filled in the details of minor feature 2
