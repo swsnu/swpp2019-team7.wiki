@@ -92,6 +92,22 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         2. __WHEN__ the user adds pill data which is already stored in the user page
            __THEN__ the user receives an alert dialog which says "Pill-Data already stored".
     * Acceptance test: 
+```
+ Feature: Save Retrieved Pill Data In User Page
+    As a health-supplement taker,
+    I want to store the data of the pills I am taking so that I can manage my pills easier.
+    
+ Scenario:
+    When the user clicks on the "Save" button after information retrieval is over
+    Given that the user has signed in
+    Then the user will be redirected to the user page
+    And the health-supplement data will be added to the supplement list with a photo, pill name, manufacturer, and schedule
+
+    When the user clicks on the "Save" button after information retrieval is over
+    Given that the user has not signed in
+    Then the user will be redirected to a Login/SignUp page
+    And the user can choose whether to make a new account or login to a pre-existing account
+ ```
     
 2. Delete Pill Data
     * Actors: Registered User
