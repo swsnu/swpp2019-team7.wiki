@@ -1,18 +1,19 @@
 
+
 # PillBox
 
-## 29/09/2019 version 0.1
+## 05/10/2019 version 0.1
 
 ## Project Abstract
-__PillBox__ is a health supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading/notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
+__PillBox__ is a health supplement management application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading and notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
 
 ## Customer
-* Generally, we expect people taking supplements to use this application to aid their everyday life
+* Generally, we expect people taking supplements to use this application
 * Specifically, we expect people having a hard time remembering their supplement or reading information from labels to offload their burden on this application. This, combined with the fact that PillBox is a supplement managing application, leads us to target a relatively older generation, most likely people in their 4~50s.
-* This target customer, and the fact that PillBox strives for a simpler supplement management, poses a goal of making the application as simple and intuitive as possible. 
+* This target customer range and the fact that PillBox strives for a simpler supplement management suggests a goal of making the application as simple and intuitive as possible. 
 
 ## Competitive Landscape
-There are many applications that aid medicine and supplement management. MyTheraphy and MedControl are Million+ applications.  However, these applications commonly require users to perform certain tasks, which cause more agitation. We identify such tasks and propose solutions as follows:
+There are many applications that aid medicine and supplement management. MyTheraphy and MedControl are million+ applications on application stores.  However, these applications commonly require users to perform certain tasks, which cause more agitation. We identify such tasks and propose solutions as follows:
 * Users have to find out the expiration date and medication instructions on their own, having to squint through tiny letters in  labels. 
 	* __PillBox__ provides an OCR feature which takes the label of the supplement and parses necessary info.
 * Users have to input the supplement name and medication schedule one by one, which is cumbersome. 
@@ -29,8 +30,8 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         1. An image-upload widget containing **image slot placeholder**, and **upload button**  
            appears on the screen.  
         2. __WHEN__ the user either  
-            - click on the **upload button** and uploads an image of pill container, or  
-            - drag an image of pill container into the **slot placeholder**,
+            - clicks on the **upload button** and uploads an image of pill container, or  
+            - drags an image of pill container into the **slot placeholder**,
            __THEN__ the uploaded image is sent to the server. The server **fetches** the image,  
            and it reads label texts in the image, using an **external OCR API**. The server  
            then parses the text, and retrieves the **relevant pill information** from  
@@ -38,7 +39,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         3. __WHEN__ the information retrieval is over,  
            __THEN__ the user receives a **pop-up** to check whether retrieved supplement is the  
            **correct** one.
-        4. __WHEN__ the information retrieval is over, and user clicks on cancel button,
+        4. __WHEN__ the information retrieval is over, and the user clicks on the cancel button,
            __THEN__ either of the following two happens:
            - if user is logged in, then he/she is redirected to his/her notification data page
            - if user is not logged in, then he/she is redirected to the initial page with
@@ -48,12 +49,12 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         1. __WHEN__ the picture provided by user is too **blurry**, or the OCR API could not  
            extract any relevant text from the image,
            __THEN__ the user receives an alert dialog, instructing to **re-upload** an image.
-        2. __WHEN__ the user clicks **'NO' button** in `Scenario v.`,  
+        2. __WHEN__ the user clicks **'NO' button** in `Scenario e.`,  
            __THEN__ the **image upload widget** appears back, along with **sorry message**
         3. __WHEN__ the OCR API did extract text from the image, but could not match any health
            supplement in DB from the text,
            __THEN__ the user receives an alert dialog, indicating that the uploaded commodity
-           is not supported in current service
+           is not supported in current service.
 
 
     * Acceptance test:
@@ -556,15 +557,15 @@ Scenario:
 
 
 ## Iteration Plan
-We plan to implement major feature 1 and 2 and minor feature 1 and 2 by the end of the second sprint.
+We plan to implement major feature 1, 2 and minor feature 1, 2 by the end of the second sprint.
 Each team member will be responsible for around 2 features, making sure each member gets to cover all 
 three development processes - model, view, and control. 
 
-For future sprints, we will be expanding on our user stories as below:  
-- Since web notification in different platforms (e.g. desktop web browser / mobile web view),
-  we aim to specify how the notifications should be represented across different devices, and
+For future sprints, we will expand on our user stories as below:  
+- Since web notification is sent in different platforms (e.g. desktop web browser / mobile web view),
+  we aim to specify how the notifications should be represented across different devices and
   create acceptance test accordingly.
-- We will modify our notification setting UI, in order to more conveniently support users with
+- We will modify our notification setting UI in order to more conveniently support users with
   setting notification time intervals. We also plan to add scenarios and acceptance tests
   to cover the modified UI.
 
@@ -602,3 +603,5 @@ User Interface mockup looks as following:
     * filled in the details of minor feature 2
 * Rev.0.0.9 2019-10-05
     * added iteration plan
+* Rev.0.1 2019-10-05
+	* Final version for Sprint 1
