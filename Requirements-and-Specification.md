@@ -595,3 +595,5 @@ User Interface mockup looks as following:
 * Rev.0.0.8 2019-10-05
     * added acceptance test for major feature 2
     * filled in the details of minor feature 2
+* Rev.0.0.9 2019-10-05
+    * added iteration plan
