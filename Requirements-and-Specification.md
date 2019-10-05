@@ -1,6 +1,4 @@
 
-![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
-
 # PillBox
 
 ## 29/09/2019 version 0.1
@@ -533,6 +531,12 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     
  Scenario:
  
+```
+## View
+Brief view relationship looks as following:
+
+![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
+
 ```
 ## Iteration Plan
 
