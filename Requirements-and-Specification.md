@@ -49,7 +49,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
         1. __WHEN__ the picture provided by user is too **blurry**, or the OCR API could not  
            extract any relevant text from the image,
            __THEN__ the user receives an alert dialog, instructing to **re-upload** an image.
-        2. __WHEN__ the user clicks **'NO' button** in `Scenario e.`,  
+        2. __WHEN__ the user clicks **'NO' button** in `Scenario c`,  
            __THEN__ the **image upload widget** appears back, along with **sorry message**
         3. __WHEN__ the OCR API did extract text from the image, but could not match any health
            supplement in DB from the text,
