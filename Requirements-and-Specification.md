@@ -49,8 +49,6 @@ We believe the above solutions will greatly lower barriers to entry of the appli
            supplement in DB from the text,
            __THEN__ the user receives an alert dialog, indicating that the uploaded commodity
            is not supported in current service
-        4. __WHEN__ the user (who is logged in) clicks on cancel button after the information is retrieved,  
-           __THEN__ the user is redirected back to his/her own supplement data management page
 
 
     * Acceptance test:
@@ -534,16 +532,19 @@ We believe the above solutions will greatly lower barriers to entry of the appli
  Scenario:
  
 ```
-## ## UI Requirements / Mockup
+
+
+## Iteration Plan
+
+
+
+## UI Requirements / Mockup
 User Interface mockup looks as following:
 
 (please enlarge the page to get a closer look at the mockup)
 
 
 ![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
-
-
-## Iteration Plan
 
 
 
