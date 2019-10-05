@@ -532,17 +532,18 @@ We believe the above solutions will greatly lower barriers to entry of the appli
  Scenario:
  
 ```
-## UI Mockup
+## ## UI Requirements / Mockup
 User Interface mockup looks as following:
 
 (please enlarge the page to get a closer look at the mockup)
+
 
 ![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
 
 
 ## Iteration Plan
 
-## UI Requirements
+
 
 
 ## Revision History
