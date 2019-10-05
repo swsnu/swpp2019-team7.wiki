@@ -530,7 +530,23 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     I want to change my login data or my name
     
  Scenario:
- 
+   When the user clicks on the 'Account Setting' tab (In User Page)
+   Then the user is redirected to the Account Setting page
+   And the page contains the fields: Current Email, New Email input, Current PW input, New PW input, Confirm New PW input, Current Name, New Name, and a Confirm Changes button
+   
+Scenario:
+   When the user types in either the new email field or the new password and confirm password fields, and then pushes confirm button,
+   Given the typed email or password satisfies the email and password conditions mentioned in Minor Feature 1,
+   Then the user's email or password is changed and the user is alerted with a confirmation popup and the user is redirected to the My Pills page.
+    
+Scenario:
+   When the user types in either the new email field or the new password and confirm password fields, and then pushes confirm button,
+   Given the typed email or password does not satisfy the email and password conditions mentioned in Minor Feature 1,
+   Then the user's email or password is not changed and the user is alerted with a warning popup. The user remains in the same page.
+   
+Scenario:
+   When the user types in the new name field and pushes the confirm button,
+   Then the user name is changed and the user is alerted with a confirmation popup and the user is redirected to the My Pills page.
 ```
 
 
