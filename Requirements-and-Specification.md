@@ -128,31 +128,24 @@ We believe the above solutions will greatly lower barriers to entry of the appli
     * Exceptions: None
     * Acceptance test: 
 ```
- Feature: Enable Notifications
+ Feature: Delete Pill Data
     As a PillBox user who registered my supplements
-    I want to recieve notifications/stop recieving notifications
+    I want to delete my pills which I am not taking anymore.
     
  Scenario:
-    When the switch (next to "Enable Notifications") is set to 'on'
-    And the user clicks on 'off'
-    Then the switch highlights 'off'
-    And no notification will be sent
+    When the user wants to delete a pill he or she is not taking anymore
+    And the user clicks the 'Delete' button which exists in every element on the list,
+    Then the user receives a popup 'Delete this data?' with a Yes/No button underneath.
+
+ Scenario:
+    When the user clicks the 'Yes' button
+    Given that the 'Delete this data?' popup pops up,
+    Then the popup disappears, with the pill data deleted from the list.
  
  Scenario:
-    When the switch (next to "Enable Notifications") is set to 'off'
-    And the user clicks on 'on'
-    Then the switch highlights 'on'
-    And notifications will be sent at the predefined time(Major feature 3 is enabled)
- 
- Scenario:
-    When the switch (next to "Enable Notifications") is set to 'off'
-    And the user clicks on 'off'
-    Then nothing happens
-    
- Scenario:
-    When the switch (next to "Enable Notifications") is set to 'on'
-    And the user clicks on 'on'
-    Then nothing happens
+    When the user clicks the 'No' button
+    Given that the 'Delete this data?' popup pops up,
+    Then the popup disappears, without any changes.
     
 
 ```
