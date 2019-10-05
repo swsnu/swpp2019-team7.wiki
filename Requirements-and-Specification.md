@@ -551,6 +551,17 @@ Scenario:
 
 
 ## Iteration Plan
+We plan to implement major feature 1 and 2 and minor feature 1 and 2 by the end of the second sprint.
+Each team member will be responsible for around 2 features, making sure each member gets to cover all 
+three development processes - model, view, and control. 
+
+For future sprints, we will be expanding on our user stories as below:  
+- Since web notification in different plaforms (e.g. desktop web browser / mobile web view),
+  we aim to specify how the notifications should be represented across different devices, and
+  create acceptance test accordingly.
+- We will modify our notification setting UI, in order to more conveniently support users with
+  setting notification time intervals. We also plan to add scenarios and acceptance tests
+  to cover the modified UI.
 
 
 
