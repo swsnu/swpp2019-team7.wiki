@@ -4,7 +4,7 @@
 ## 29/09/2019 version 0.1
 
 ## Project Abstract
-__PillBox__ is a supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading/notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
+__PillBox__ is a health supplement managing application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading/notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
 
 ## Customer
 * Generally, we expect people taking supplements to use this application to aid their everyday life
@@ -153,13 +153,13 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 ```
 
 ### Major Feature 3: Notification Management
-1. Recieve Notification
+1. Receive Notification
     * Actors: Registered User
     * Precondition: The user has to be registered and supplements have to be registered in the user's DB
-    * Trigger: The preregistred medication notification time approaches
+    * Trigger: The pre-registered medication notification time approaches
     * Scenario
         1. __WHEN__ a scheduled time in the supplement management section approaches
-           __THEN__ the user recieves a Chrome Notification which,  
+           __THEN__ the user receives a Chrome Notification which,  
                1. Has a text "Time to take the following supplements!"
                2. And below it a list of supplements at the format of 
            * {Name} - {Count} {Unit of Count}"  
@@ -176,7 +176,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
       
     * Acceptance test:
 ```
- Feature: Recieve Notification
+ Feature: Receive Notification
     As a PillBox user who registered my supplements
     I want to recieve notifications when the time comes
     
@@ -186,7 +186,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	    * 종합비타민, 2알, {12:01, 20:01}
 	    * 오메가-3, 2알, {12:02}
     And it becomes 12:00
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     종합비타민 2알"
@@ -197,7 +197,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	    * 종합비타민, 2알, {12:00, 20:01}
 	    * 오메가-3, 2알, {12:02}
     And it becomes 12:00
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     정관장홍삼, 1포  
@@ -236,7 +236,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 ```
  Feature: Enable Notifications
     As a PillBox user who registered my supplements
-    I want to decide whether I want to recieve notifications
+    I want to decide whether I want to receive notifications
     
  Scenario:
     When the switch (next to "Enable Notifications") is set to 'on'
@@ -290,7 +290,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 ```
  Feature: Notification Interval Setting
     As a PillBox user who registered my supplements
-    I want to recieve notifications once every 4 hours
+    I want to receive notifications once every 4 hours
     
  Scenario:
     When the user's registered supplements are 
@@ -299,17 +299,17 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	    * 오메가-3, 2알, {13:30}
 	And the switch is marked "off" 
     And it becomes 12:00
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     정관장홍삼 1포"
     And it becomes 12:30
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     종합비타민 2알"
     And it becomes 13:30
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     오메가-3 2알"
@@ -321,7 +321,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	    * 오메가-3, 2알, {13:30}
 	And the switch is marked "on" 
     And it becomes 12:00
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     정관장홍삼 1포  
@@ -340,7 +340,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	    * 오메가-3, 2알, {13:30}
 	And the switch is marked "on" 
     And it becomes 12:00
-    Then the user will recieve a Chrome Notification
+    Then the user will receive a Chrome Notification
     With the text 
 	    "Time to take the following supplement!  
 	     정관장홍삼 1포  
@@ -397,7 +397,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 ```
  Feature: Enable KakaoTalk Notifications
     As a PillBox user who registered my supplements
-    I want to recieve notifications through KakaoTalk
+    I want to receive notifications through KakaoTalk
     
  Scenario:
     When the switch (next to "Enable KakaoTalk Notifications") is set to 'on'
@@ -464,7 +464,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
  ```
  Feature: User Sign In / Sign Up
     As a PillBox user or one who want to use the service in the future,
-    I want to be registrated in the service
+    I want to be registered to the service
     
  Scenario:
     When the user clicks on the Login button (in the header)
@@ -561,7 +561,7 @@ Each team member will be responsible for around 2 features, making sure each mem
 three development processes - model, view, and control. 
 
 For future sprints, we will be expanding on our user stories as below:  
-- Since web notification in different plaforms (e.g. desktop web browser / mobile web view),
+- Since web notification in different platforms (e.g. desktop web browser / mobile web view),
   we aim to specify how the notifications should be represented across different devices, and
   create acceptance test accordingly.
 - We will modify our notification setting UI, in order to more conveniently support users with
