@@ -89,12 +89,23 @@ TODO: delete above statements
 	- offKakaoNotificationOnClick()
 		- Called when `kakao-interval-off-button` has been clicked
 		- Disables KakaoTalk notification sending feature for the user
-7. Pill Component (on MyPill Widget)
-	Pil item to show on the pill list in `MyPill`
-	- onEnableNotificationOnClick()
-		- Called when `enable-notification-pill-button` has been clicked
-		- Enables notification sending for this pill 
-		- Changes display highlight of on/off to on
+
+7. PillComponent (on MyPill Widget)
+	Pill item to show on the pill list in `MyPill`
+	- onDeletePillClick()
+                - Called when `delete-button` has been clicked
+                - Action: deleteUserPill
+                - Removes the selected pill from the pill list
+        - onPillClick()
+                - Called when the user clicks a pill item on the pill list
+                - Renders the `PillData` widget
+
+8. PillDataWidget
+        Shows pill data in detail
+        - onGetPillData()
+                - Called as soon as this widget is mounted
+                - Action: getPillData
+        
 
 #### Redux Action Creators
 1. sendLogin
@@ -118,6 +129,14 @@ TODO: delete above statements
 5. addUserPill
     - Asynchronous Action Creator called when user confirms that the parsed data is correct (by pressing the 'save' button)
     - Sends user information to backend and links it with the existing pill data
+
+6. deleteUserPill
+    - Asynchronous Action Creator called when user clicks the `delete-button` in the user's pill list
+    - Sends user information to backend and removes the link the user had with the existing pill data
+
+7. getPillData
+    - Asynchronous Action Creator called when user clicks a certain pill in the user's pill list
+    - Sends requested pill's id(?) and gets the details from the backend
 
 #### Redux Reducers
 1. SessionReducer
@@ -176,3 +195,5 @@ Below is our implementation plan
     * added redux action creators / reducers for landing page / login / upload widgets
 * Rev.0.2.4 2019-10-17
     * added redux action creators / reducers & backend API for notification setting widgets & /notification
+* Rev.0.2.5 2019-10-18
+    * added redux action creators / components for receiving pill data after user logs in
