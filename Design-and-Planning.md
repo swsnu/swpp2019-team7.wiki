@@ -111,6 +111,13 @@ TODO: delete above statements
     - Sends serialized image file to backend, and asynchronously receives fetched commodity  
     data.
 
+4. getUserPills
+    - Asynchronous Action Creator called automatically when user successfully logs in and redirected to 'My Pills'
+    - Gets all the pill data with the corresponding user ID
+
+5. addUserPill
+    - Asynchronous Action Creator called when user confirms that the parsed data is correct (by pressing the 'save' button)
+    - Sends user information to backend and links it with the existing pill data
 
 #### Redux Reducers
 1. SessionReducer
