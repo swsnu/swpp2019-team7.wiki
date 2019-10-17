@@ -16,7 +16,37 @@ What part of frontend connects to what part of backend?
 
 ### Frontend Design
 components, subcomponents, services, : block of component title v. content
- frontend relations The picture with arrows
+ frontend relations The picture with arrows  
+TODO: delete above statements
+
+#### Components
+1. LandingPage
+    - onLoginClicked()
+        - Pops up the LoginWidget
+        
+    - onSignUpClicked()
+        - Pops up the SignupWidget
+        
+2. LoginWidget (in LandingPage)
+    - onLoginButtonClicked()
+        - Called when email / password input typed, and `login-button` clicked
+        - Action: sendLogin
+        
+3. SignUpWidget (in LandingPage)
+    - onSignupButtonClicked()
+        - Called when email / password input typed, and `signup-button` clicked
+        - Action: sendSignUp
+        
+4. UploadWidget (in LandingPage and UploadPage)
+    - onUploadButtonClicked()
+        - Called when `upload-button` in landing page clicked
+        - Shows browser's upload UI unit
+        
+    - onUploadCallback()
+        - Called when image file selected from browser's upload UI unit
+        - Fetches image file from local directory
+        - Action: SendImageForParsing
+
 
 ### Backend API
 The following is our backend API design
@@ -49,3 +79,5 @@ Below is our implementation plan
 
 * Rev.0.0.1 2019-10-15
     * initial version
+* Rev.0.0.2 2019-10-17
+    * added components for landing page / login / upload widgets
