@@ -92,21 +92,19 @@ TODO: delete above statements
 
 7. PillComponent (on MyPill Widget)
 	Pill item to show on the pill list in `MyPill`
-
 	- onDeletePillClick()
-                - Called when `delete-button` has been clicked
-                - Action: deleteUserPill
-                - Removes the selected pill from the pill list
-        - onPillClick()
-                - Called when the user clicks a pill item on the pill list
-                - Renders the `PillData` widget
+        - Called when `delete-button` has been clicked
+        - Action: deleteUserPill
+        - Removes the selected pill from the pill list
+    - onPillClick()
+        - Called when the user clicks a pill item on the pill list
+        - Renders the `PillData` widget
 
 8. PillDataWidget
-        Shows pill data in detail
-
-        - onGetPillData()
-                - Called as soon as this widget is mounted
-                - Action: getPillData
+    Shows pill data in detail
+    - onGetPillData()
+        - Called as soon as this widget is mounted
+        - Action: getPillData
         
 
 #### Redux Action Creators
