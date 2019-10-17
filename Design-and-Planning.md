@@ -149,8 +149,8 @@ TODO: delete above statements
     - Handles and provides current user nickname and miscellaneous information.
 
 3. PillReducer
-	- Reducer managing logged-in user's pill information
-	- Handles and provides current user's pill list and specific pill detail, when asked to do so.
+    - Reducer managing logged-in user's pill information
+    - Handles and provides current user's pill list and specific pill detail, when asked to do so.
 
 ### Backend API
 The following is our backend API design
