@@ -46,6 +46,11 @@ TODO: delete above statements
         - Fetches image file from local directory
         - Action: SendImageForParsing
 
+#### Redux Action Creators
+
+
+#### Redux Reducers
+
 
 ### Backend API
 The following is our backend API design
