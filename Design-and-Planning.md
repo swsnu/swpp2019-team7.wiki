@@ -23,7 +23,6 @@ TODO: delete above statements
 1. LandingPage
     - onLoginClicked()
         - Pops up the LoginWidget
-        
     - onSignUpClicked()
         - Pops up the SignupWidget
         
