@@ -21,8 +21,13 @@ TODO: delete above statements
 
 #### Components
 1. LandingPage
+    - getSession()
+        - Checks if session cookie is in local storage
+        - Retrieves cookie if exists, else return null
+
     - onLoginClicked()
         - Pops up the LoginWidget
+
     - onSignUpClicked()
         - Pops up the SignupWidget
         
@@ -47,10 +52,30 @@ TODO: delete above statements
         - Action: SendImageForParsing
 
 #### Redux Action Creators
+1. sendLogin
+    - Asynchronous Action Creator called when user tries to log in
+    - Sends email & password to backend, and receives login `success | failure` status,  
+    along with `session cookie`.
+
+2. sendSignUp
+    - Asynchronous Action Creator called when user tries to sign up
+    - Sends account information to backend, and receives signup `success | failure` status
+    
+3. sendImageForParsing
+    - Called when user uploads image in `UploadWidget`
+    - Sends serialized image file to backend, and asynchronously receives fetched commodity  
+    data.
 
 
 #### Redux Reducers
-
+1. SessionReducer
+    - Store Reducer managing end-users' session information
+    - __INVARIANT__: If unexpired session cookie is stored in local storage,  
+    it is always synchronized with cookie info managed by SessionReducer.
+    
+2. AccountReducer
+    - Reducer managing logged-in user's account information
+    - Handles and provides current user nickname and miscellaneous information.
 
 ### Backend API
 The following is our backend API design
@@ -85,3 +110,5 @@ Below is our implementation plan
     * initial version
 * Rev.0.0.2 2019-10-17
     * added components for landing page / login / upload widgets
+* Rev.0.0.3 2019-10-17
+    * added redux action creators / reducers for landing page / login / upload widgets
