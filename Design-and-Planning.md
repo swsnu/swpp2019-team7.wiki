@@ -1,3 +1,4 @@
+
 # PillBox
 ## 15/10/2019 version 0.2
 ## System Architecture
@@ -40,7 +41,7 @@ TODO: delete above statements
     - onSignupButtonClicked()
         - Called when email / password input typed, and `signup-button` clicked
         - Action: sendSignUp
-        
+        - 
 4. UploadWidget (in LandingPage and UploadPage)
     - onUploadButtonClicked()
         - Called when `upload-button` in landing page clicked
@@ -50,6 +51,50 @@ TODO: delete above statements
         - Called when image file selected from browser's upload UI unit
         - Fetches image file from local directory
         - Action: SendImageForParsing
+5. DashboardPage
+	Landing page for existing users. Renders different subpages within this page. 
+	- onAccountSettingClick()
+		- Called when `account-setting-label` has been clicked
+		- Renders the `AccountSetting` widget
+	- onNotificationSettingClick()
+		- Called when `notification-setting-label` has been clicked
+		- Renders the `NotificationSetting` widget
+	- onMyPillsClick()
+		- Called when `mypills-label` has been clicked
+		- Renders the  `MyPill` widget
+	- onOtherSettingsClick()
+		- Called when `other-settings-label` has been clicked
+		- Renders the `OtherSetting` widget (tentative)
+
+6. NotificationSetting Widget (in Dashboard page)
+	- onEnableNotificationOnClick()
+		- Called when `enable-notification-on-button`  has been clicked
+		- Enables notification sending for the user
+		- Changes display highlight of on/off to on. (Same for all buttons below)
+	- onEnableNotificationOffClick()
+		- Called when `enable-notification-off-button` has been clicked
+		- Disables notification sending for the user
+		- Changes display highlight of on/off to off. (Same for all buttons below)
+	- onEnableIntervalOnClick()
+		- Called when `enable-interval-on-button`  has been clicked
+		- Enables interval notification sending feature for the user
+		- Disabled when above `enable-notification-on-button` is clicked
+	- onEnableIntervalOffClick()
+		- Called when `enable-interval-off-button` has been clicked
+		- Disables interval notification sending feature for the user
+	- onKakaoNotificationOnClick()
+		- Called when `kakao-notification-on-button`  has been clicked
+		- Enables KakaoTalk notification sending feature for the user
+		- Disabled when above `enable-notification-on-button` is clicked
+	- offKakaoNotificationOnClick()
+		- Called when `kakao-interval-off-button` has been clicked
+		- Disables KakaoTalk notification sending feature for the user
+7. Pill Component (on MyPill Widget)
+	Pil item to show on the pill list in `MyPill`
+	- onEnableNotificationOnClick()
+		- Called when `enable-notification-pill-button` has been clicked
+		- Enables notification sending for this pill 
+		- Changes display highlight of on/off to on
 
 #### Redux Action Creators
 1. sendLogin
@@ -77,6 +122,10 @@ TODO: delete above statements
     - Reducer managing logged-in user's account information
     - Handles and provides current user nickname and miscellaneous information.
 
+3. PillReducer
+	- Reducer managing logged-in user's pill information
+	- Handles and provides current user's pill list and specific pill detail, when asked to do so.
+
 ### Backend API
 The following is our backend API design
 
@@ -84,6 +133,12 @@ The following is our backend API design
 |-------|-----|-----|------|-----|--------|-------|
 | User | api/user/login | x | Provides session cookie | x | x | x |
 |  | api/user/signup | x | Invalidates session cookie | x | x | x |
+|  | api/user/:id | Gets user #id data | | Update user setting | x | x |
+|  | api/user     | x | Add new user | x | x | x |
+| Pill | api/pill/user_id/:id | Get pill list for user #id | Add new pill for user #id | x | x | x |
+|  | api/pill/:id | Get pill #id data | x | Update pill data | Delete the pill | x |
+| Notification | api/notification/pill_id/:id | Get notifications for specific pill | Add notification for specific pill | x | x | x |
+|  | api/notification/:id | x | x | Update notification setting | Delete Notification | x
 | Image & VisionAPILog | api/parse/image | x | Receives image and calls vision API | x | x | x |
 
 
@@ -106,9 +161,11 @@ Below is our implementation plan
 
 ## Revision History
 
-* Rev.0.0.1 2019-10-15
+* Rev.0.2.1 2019-10-15
     * initial version
-* Rev.0.0.2 2019-10-17
+* Rev.0.2.2 2019-10-17
     * added components for landing page / login / upload widgets
-* Rev.0.0.3 2019-10-17
+* Rev.0.2.3 2019-10-17
     * added redux action creators / reducers for landing page / login / upload widgets
+* Rev.0.2.4 2019-10-17
+    * added redux action creators / reducers & backend API for notification setting widgets & /notification
