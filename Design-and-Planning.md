@@ -80,11 +80,11 @@ TODO: delete above statements
 ### Backend API
 The following is our backend API design
 
-| Model | API | GET | POST | PUT | DELETE | PATCH |
+ Model | API            | GET | POST | PUT | DELETE | PATCH |
 |-------|-----|-----|------|-----|--------|-------|
-|       |     |     |      |     |        |       |
-|       |     |     |      |     |        |       |
-|       |     |     |      |     |        |       |
+| User | api/user/login | x | Provides session cookie | x | x | x |
+|  | api/user/signup | x | Invalidates session cookie | x | x | x |
+| Image & VisionAPILog | api/parse/image | x | Receives image and calls vision API | x | x | x |
 
 
 ### Deployment Plan
