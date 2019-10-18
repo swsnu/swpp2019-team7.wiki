@@ -191,7 +191,7 @@ TODO: delete above statements
 
 7. getPillData
     - Asynchronous Action Creator called when user clicks a certain pill in the user's pill list
-    - Sends requested pill's name and gets the details from the backend
+    - Sends requested pill's id and gets the details from the backend
 
 #### Redux Reducers
 1. SessionReducer
