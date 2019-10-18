@@ -90,7 +90,10 @@ TODO: delete above statements
 		- Called when `kakao-interval-off-button` has been clicked
 		- Disables KakaoTalk notification sending feature for the user
 
-7. PillComponent (on MyPill Widget)
+7. MyPill Widget
+    Works as a container for a list of 'PillComponent's
+
+8. PillComponent (on MyPill Widget)
 	Pill item to show on the pill list in `MyPill`
 	- onDeletePillClick()
         - Called when `delete-button` has been clicked
@@ -100,7 +103,7 @@ TODO: delete above statements
         - Called when the user clicks a pill item on the pill list
         - Renders the `PillData` widget
 
-8. PillDataWidget
+9. PillDataWidget
     Shows pill data in detail
     - onGetPillData()
         - Called as soon as this widget is mounted
@@ -119,7 +122,7 @@ TODO: delete above statements
     
 3. sendImageForParsing
     - Called when user uploads image in `UploadWidget`
-    - Sends serialized image file to backend, and asynchronously receives fetched commodity  
+    - Sends serialized image file to backend, and asynchronously receives fetched commodity 
     data.
 
 4. getUserPills
@@ -136,7 +139,7 @@ TODO: delete above statements
 
 7. getPillData
     - Asynchronous Action Creator called when user clicks a certain pill in the user's pill list
-    - Sends requested pill's id(?) and gets the details from the backend
+    - Sends requested pill's name and gets the details from the backend
 
 #### Redux Reducers
 1. SessionReducer
