@@ -154,6 +154,12 @@ TODO: delete above statements
     - onPillClick()
         - Called when the user clicks a pill item on the pill list
         - Renders the `PillData` widget
+    - onManageSchedulePillClick()
+        - Called when `manage-button` has been clicked
+        - Expands the pill item box and loads the NotiTimeInput component
+    - onGetPillData()
+        - Called as soon as this widget is mounted
+        - Action: getPillData
 
 9. PillDataWidget
     Shows pill data in detail
@@ -161,6 +167,15 @@ TODO: delete above statements
         - Called as soon as this widget is mounted
         - Action: getPillData
         
+
+10. NotiTimeInput
+    Manages pill notification schedule. Contains several input fields for hourly schedule and shows the intake method for the pill (stored in the backend)
+    - onGetPillIntakeMethod()
+        - Called as soon as this component is mounted
+        - Action: getPillData
+    - onSetPillSchedule()
+        - Called as soon as the user clicks
+    
 
 #### Redux Action Creators
 1. sendLogin
