@@ -148,14 +148,14 @@ TODO: delete above statements
 8. PillComponent (on MyPill Widget)
 	Pill item to show on the pill list in `MyPill`
 	- onDeletePillClick()
-        - Called when `delete-button` has been clicked
+        - Called when `delete-pill-button` has been clicked
         - Action: deleteUserPill
         - Removes the selected pill from the pill list
     - onPillClick()
         - Called when the user clicks a pill item on the pill list
         - Renders the `PillData` widget
     - onManageSchedulePillClick()
-        - Called when `manage-button` has been clicked
+        - Called when `manage-pill-button` has been clicked
         - Expands the pill item box and loads the NotiTimeInput component
     - onGetPillData()
         - Called as soon as this widget is mounted
@@ -201,12 +201,24 @@ TODO: delete above statements
     - Sends user information to backend and links it with the existing pill data
 
 6. deleteUserPill
-    - Asynchronous Action Creator called when user clicks the `delete-button` in the user's pill list
+    - Asynchronous Action Creator called when user clicks the `delete-pill-button` in the user's pill list
     - Sends user information to backend and removes the link the user had with the existing pill data
+
+7. editUserPill
+    - Asynchronous Action Creator called when user changes scheduled notification time of a pill and clicks the `confirm-manage-button`
+    - Sends pill information to backend and updates the notification time
 
 7. getPillData
     - Asynchronous Action Creator called when user clicks a certain pill in the user's pill list
     - Sends requested pill's id and gets the details from the backend
+
+8. getNotificationSetting
+    - Asynchronous Action creator called when `NotificationSetting` has been rendered
+    - Gets the notification settings of the user
+
+9. editNotificationSetting
+    - Asynchronous Action creator called when user clicks on '*-on-button' or `*-off-button` at `NotificationSetting` page
+    - Sends user notification setting to backend and updates the notification settings.
 
 #### Redux Reducers
 1. SessionReducer
@@ -221,6 +233,10 @@ TODO: delete above statements
 3. PillReducer
     - Reducer managing logged-in user's pill information
     - Handles and provides current user's pill list and specific pill detail, when asked to do so.
+
+3. NotificationReducer
+    - Reducer managing logged-in user's notification setting information
+    - Handles and provides current user's notification setting, when asked to do so.
 
 ### Backend API
 The following is our backend API design
@@ -267,3 +283,5 @@ Below is our implementation plan
     * added redux action creators / reducers & backend API for notification setting widgets & /notification
 * Rev.0.2.5 2019-10-18
     * added redux action creators / components for receiving pill data after user logs in
+* Rev.0.2.6 2019-10-18
+    * added notification action creator/reducer & minor modifications
