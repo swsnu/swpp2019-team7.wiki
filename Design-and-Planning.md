@@ -10,6 +10,58 @@ one table in DB = 1 model. Relations
 ### View
 ![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
 
+<!--<h4>For Unregistered (Logged Out) Users</h4>-->
+1. Landing Page For Unregistered Users
+ * Landing page for unregistered users. 
+ * Users can either:
+     * Sign Up 
+     * Or check out pill information by uploading an image.
+ * Shows Log In and Sign Up buttons. 
+ * Clicking on Log In button will redirect a user to Log In page.
+ * Clicking on Sign Up button will redirect a user to Sign Up Page.
+ * Shows Camera box that is used to take a picture of a user's pill labels. 
+ * A user can also drag a pre-taken picture to the Camera box. Dragging an image will automatically start up the OCR program.
+ * Clicking on Upload button will take a picture, and start up the OCR program.
+
+
+2. Sign Up Page 
+ * Shows e-mail address, password, and user name input fields that will be used to creating a new user account.
+ * Shows Facebook, Google, or KakaoTalk authentication buttons. 
+ * Clicking 'confirm' will redirect a user to user's page.
+
+
+
+3. Image Upload Page
+ * Shows Camera box that is used to take a picture of a user's pill labels. 
+ * A user can also drag a pre-taken picture to the Camera box. Dragging an image will automatically start up the OCR program.
+ * Clicking on Upload button will take a picture, and start up the OCR program. 
+
+
+4. Label Parsing Page
+ * Shows the image uploaded by the user. 
+ * Shows retrieved pill information. 
+ * Shows Save, Check Again, and Cancel buttons:
+     * Hitting on Save will either show pop up asking to sign up in order to save pill information for an unregistered user, or redirect to user's page for a registered user. 
+     * Hitting on Check Again will redirect back to Image Upload Page. 
+
+    
+    
+5. My Pills page - Lading Page For Registered Users 
+ * Shows sidebar that can redirect a user to Account Setting, Notification Setting.
+ * Shows pill items with pill image, pill name, and pill taking schedule. 
+ * Hitting on each pill item will redirect user to Pill Detail Page.
+ * Each pill item can be deleted with Delete button.
+ * A new pill item can be added by hitting on the Plus button that reads 'Add Pills'. A user will be redirected to Image Upload Page.
+
+
+6. Pill Detail Page
+ 
+7. Notification Settings Page
+
+8. Account Settings Page
+
+
+
 ### Controller
 What part of frontend connects to what part of backend?
 
