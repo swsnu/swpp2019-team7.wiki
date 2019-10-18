@@ -93,7 +93,7 @@ TODO: delete above statements
     - onSignupButtonClicked()
         - Called when email / password input typed, and `signup-button` clicked
         - Action: sendSignUp
-        - 
+        
 4. UploadWidget (in LandingPage and UploadPage)
     - onUploadButtonClicked()
         - Called when `upload-button` in landing page clicked
@@ -174,7 +174,13 @@ TODO: delete above statements
         - Called as soon as this component is mounted
         - Action: getPillData
     - onSetPillSchedule()
-        - Called as soon as the user clicks
+        - Called as soon as the user clicks the `confirm-button` after inputting the schedule he or she wants to take the pill
+
+11. AccountSetting Widget
+    Page for changing email, password, and name
+    - onConfirmChange()
+        - Called when user clicks on 'confirm-button' after editting user info
+    - Action: setUserData
     
 
 #### Redux Action Creators
@@ -219,6 +225,10 @@ TODO: delete above statements
 9. editNotificationSetting
     - Asynchronous Action creator called when user clicks on '*-on-button' or `*-off-button` at `NotificationSetting` page
     - Sends user notification setting to backend and updates the notification settings.
+
+10. setUserData
+    - Asynchronous Action creator when user clicks on 'confirm-button' at `AccountSettings` widget
+    - Updates user sign in info or name info in the backend.
 
 #### Redux Reducers
 1. SessionReducer
