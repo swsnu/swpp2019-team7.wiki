@@ -3,9 +3,7 @@
 # PillBox
 ## 15/10/2019 version 0.2
 ## System Architecture
-General high level picture
 
-### System Architecture
 <img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="680" height="360" />
 
 ### Model
