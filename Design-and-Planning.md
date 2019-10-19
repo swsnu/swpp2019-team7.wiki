@@ -308,7 +308,7 @@ The following is a diagram of the connection between React component and Redux r
 ### Backend API
 The following is our backend API design
 
- Model | API            | GET | POST | PUT | DELETE | PATCH |
+| Model | API            | GET | POST | PUT | DELETE | PATCH |
 |-------|-----|-----|------|-----|--------|-------|
 | User | api/user/login | x | Provides session cookie | x | x | x |
 |  | api/user/signup | x | Invalidates session cookie | x | x | x |
