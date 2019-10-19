@@ -279,13 +279,15 @@ Below is our implementation plan
 
 ## Testing Plan
 ### Unit Testing
-EVERY components, reducers, and modules will be tested BEFORE being committed. A code coverage percentile of more than 90% is expected. Unlike HW2, we will focus on making *good* tests that are robust and will capture unexpected behavior. .
+EVERY components, reducers, and modules will be tested BEFORE being committed. A code coverage percentile of more than 90% is expected. Unlike HW2, we will focus on making *good* tests that are robust and will capture unexpected behavior. Different units and external connections(database, JSON request, etc. ) will be mocked, and each units are going to be tested separately. 
+
 * Frontend: Jest
 * Backend: Python Unit Test
 ### Functional Testing
-EVERY API will be tested with Jasmine and Python Unit Test. We will especially check the functional behavior of our OCR API. 
+EVERY API will be tested with Jasmine and Python Unit Test. We will especially check the functional behavior of our OCR API. We will mock our models while conducting API tests. We will also place our focus on preventing nonexpected malicious behaviors from unauthorized users. 
+
 ### Acceptance & Integration Testing
-We will use Travis CI for integration testing. 
+We will test our user stories with Travis CI. 
 
 ## Revision History
 
