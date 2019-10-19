@@ -5,62 +5,77 @@
 ## System Architecture
 General high level picture
 
+### System Architecture
+<img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="650" height="325" />
+
 ### Model
 one table in DB = 1 model. Relations
 
-### View
-![Untitled Diagram (3)](https://user-images.githubusercontent.com/40828573/66250389-0f971a80-e77d-11e9-899c-7bf2378833bf.png)
 
-<!--<h4>For Unregistered (Logged Out) Users</h4>-->
-1. Landing Page For Unregistered Users
+### View
+*Please zoom in on the image to see the details*. <br/><br/>
+![Sprint2 (2)](https://user-images.githubusercontent.com/40828573/67136767-0d958700-f266-11e9-9a32-f536491b33ae.png)
+
+<img src = "https://user-images.githubusercontent.com/40828573/67136780-3584ea80-f266-11e9-899b-61a7df0bda78.png" width ="740" height="640" />
+<br/><br/>
+
+#### 1. Landing Page For Unregistered Users
  * Landing page for unregistered users. 
  * Users can either:
      * Sign Up 
      * Or check out pill information by uploading an image.
- * Shows Log In and Sign Up buttons. 
- * Clicking on Log In button will redirect a user to Log In page.
- * Clicking on Sign Up button will redirect a user to Sign Up Page.
- * Shows Camera box that is used to take a picture of a user's pill labels. 
- * A user can also drag a pre-taken picture to the Camera box. Dragging an image will automatically start up the OCR program.
- * Clicking on Upload button will take a picture, and start up the OCR program.
+ * Shows `Log In` and `Sign Up` buttons. 
+ * Clicking on `Log In` button will redirect a user to Log In page.
+ * Clicking on `Sign Up` button will redirect a user to Sign Up Page.
+ * Shows `Camera box` that is used to take a picture of a user's pill labels. 
+ * A user can also drag a pre-taken picture into the `Camera box`. Dragging an image will automatically start up the OCR program.
+ * Clicking on `Upload` button will take a picture, and start up the OCR program.<br/><br/>
 
 
-2. Sign Up Page 
- * Shows e-mail address, password, and user name input fields that will be used to creating a new user account.
+#### 2. Sign Up Page 
+ * Shows `e-mail address`, `password`, and `username` input fields that will be used to creating a new user account.
  * Shows Facebook, Google, or KakaoTalk authentication buttons. 
- * Clicking 'confirm' will redirect a user to user's page.
+ * Clicking `Confirm` will redirect:
+     * an unregistered user coming in from hitting on the `Sign Up` button at the *Landing Page* to user's *My Pills Page*.<br/><br/>
+     * an unregistered user coming in from hitting on the `Save` button at the *Label Parsing Page* will redirect the user back to the *Label Parsing Page*.
 
 
-
-3. Image Upload Page
+#### 3. Image Upload Page
  * Shows Camera box that is used to take a picture of a user's pill labels. 
  * A user can also drag a pre-taken picture to the Camera box. Dragging an image will automatically start up the OCR program.
- * Clicking on Upload button will take a picture, and start up the OCR program. 
+ * Clicking on Upload button will take a picture, and start up the OCR program. <br/><br/>
 
-
-4. Label Parsing Page
+#### 4. Label Parsing Page
  * Shows the image uploaded by the user. 
  * Shows retrieved pill information. 
- * Shows Save, Check Again, and Cancel buttons:
-     * Hitting on Save will either show pop up asking to sign up in order to save pill information for an unregistered user, or redirect to user's page for a registered user. 
-     * Hitting on Check Again will redirect back to Image Upload Page. 
+ * Shows `Save`, `Check Again`, and `Cancel` buttons:
+     * Hitting on `Save` will either show pop up asking to sign up in order to save pill information for an unregistered user, or redirect to user's page for a registered user. 
+     * Hitting on `Check Again` will redirect back to Image Upload Page.
+     * Hitting on `Cancel` will redirect a logged-in user back to the *My Pills Page*, whereas it will redirect an unregistered / logged-out user back to the *Image Upload Page*.<br/><br/>
 
-    
-    
-5. My Pills page - Lading Page For Registered Users 
+#### 5. My Pills Page - Lading Page For Registered Users 
  * Shows sidebar that can redirect a user to Account Setting, Notification Setting.
  * Shows pill items with pill image, pill name, and pill taking schedule. 
- * Hitting on each pill item will redirect user to Pill Detail Page.
- * Each pill item can be deleted with Delete button.
- * A new pill item can be added by hitting on the Plus button that reads 'Add Pills'. A user will be redirected to Image Upload Page.
+ * Show notification `on/off` switch at the top of page for all notifications.
+ * Turning on notification `on/off` switch at the top of page will activate/deactivate notifications for all pill items.
+ * Hitting on inidivual pill item will redirect user to Pill Detail Page.
+ * Inidivual pill item can be deleted with `Delete` button.
+ * Inidivual pill's notification can be activated or deactivated with the `on/off` switch.
+ * Inidivual pill notification can be managed by clicking on `Manage` button.
+ * A new pill item can be added by hitting on the Plus button that reads `Add Pills`. A user will be redirected to Image Upload Page.<br/><br/>
 
-
-6. Pill Detail Page
+#### 6. Pill Detail Page
+ * Shows pill image (uploaded by the user), manufacturer, expiration date, effects, cautions, and customized notification times.<br/><br/>
  
-7. Notification Settings Page
+#### 7. Notification Settings Page
+ * Shows `Enable Notification` switch.
+ * Shows `Set Notification Time Interval` timeline.
+ * Clicking on the `+` circled button adds notification instance, and dragging the `bell` image adjusts notification time.
+ * Shows `Kakao Talk Notification` switch. <br/><br/>
 
-8. Account Settings Page
-
+#### 8. Account Settings Page
+ * Shows input field for `Email`, `Password`, and `Name`.
+ * Hitting on `Modify` saves modified user information.<br/><br/>
 
 
 ### Controller
