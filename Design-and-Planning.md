@@ -6,11 +6,13 @@
 General high level picture
 
 ### System Architecture
-<img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="650" height="325" />
+<img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="680" height="360" />
 
 ### Model
 one table in DB = 1 model. Relations
 
+
+<img src="https://user-images.githubusercontent.com/40828573/67138260-8c48ef00-f27b-11e9-81ed-8179e56a380a.png">
 
 ### View
 *Please zoom in on the image to see the details*. <br/><br/>
@@ -79,7 +81,10 @@ one table in DB = 1 model. Relations
 
 
 ### Controller
-What part of frontend connects to what part of backend?
+What part of frontend connects to what part of backend?<br/><br/>
+
+
+<img src="https://user-images.githubusercontent.com/40828573/67138200-d54c7380-f27a-11e9-865c-812123fece09.png" width ="740" height="410" />
 
 ## Design Details
 
