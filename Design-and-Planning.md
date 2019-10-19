@@ -1,5 +1,6 @@
 
 
+
 # PillBox
 ## 15/10/2019 version 0.2
 ## System Architecture
@@ -7,10 +8,42 @@
 <img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="680" height="360" />
 
 ### Model
-one table in DB = 1 model. Relations
+The following is a diagram of our backend models. The lines with circles at the end indicate a one to many relationship. Lines with an arrow to the end indicate a one-to-one relationship. We have marked the foreign keys along the lines. 
 
 
 <img src="https://user-images.githubusercontent.com/40828573/67138260-8c48ef00-f27b-11e9-81ed-8179e56a380a.png">
+
+The description of each model is as follows
+
+**Users**
+*	This model stores the basic information about each user. The keys in this model are self explanatory
+
+**Pill**
+* This model stores the published information of each supplement product. Each supplement product is represented uniquely in this model i.e. even if two users take the same supplement P, it will only be stored once in this model. 
+* This model does not store user specific pill related parameters, such as 'The time user A will recieve a notification for pill P' Such data is stored in the `WebNotification` model.
+* Excluding the pill `id` each columns are fixed string value obtained from our Database.
+
+**Web Notificiation**
+* This model stores the notification setting of each pill, per each user. 
+* The `notificationTime` is a concatenated string of the time the user has set the notification to be sent. For example, if the user set the notification time as 8:00AM, 12:00 PM, and 16:00PM the stored string would be `{0800|1200|1600}`
+* `sendPillNotification` indicates whether the user wants to recieve notifications for this specific pill.
+
+**Notification Setting**
+* This model stores setting information related to the notification per each user. We divided this model with the `Users` model in order to match the separation in the frontend client and maintain clarity. 
+* Each column in this model, excluding the notificiationIntervalTime indicate `true/false` parameters of setting items that will be explained in more detail in the front section. 
+* The `notificationIntervalTime` column stores the time which notifications should be sent, ignoring the notification time per each pill, a feature that will be explained in the front section. The times are stored in a string value, like in the  `Web Notification` model.
+
+**Image**
+* This model stores the image taken by the user and processed at the OCR widget. 
+* The image stored is displayed on the `MyPill` list. 
+
+**VisionAPILog**
+* This model stores logged information of the `VisionAPI` requests. 
+* When a user calls the `VisionAPI` without authentication, `user` field is left empty and is filled when the user goes through the authentication process. 
+* Each entry is automatically deleted if the user ends the session without going through `login/signup`. 
+
+**Session**
+* This model stores logged information of each session.
 
 ### View
 *Please zoom in on the image to see the details*. <br/><br/>
@@ -79,10 +112,11 @@ one table in DB = 1 model. Relations
 
 
 ### Controller
-What part of frontend connects to what part of backend?<br/><br/>
-
+The following is a diagram of the relation between the frontend `view` and the backend `model`.
 
 <img src="https://user-images.githubusercontent.com/40828573/67138200-d54c7380-f27a-11e9-865c-812123fece09.png" width ="740" height="410" />
+
+We can see which backend api each view components use to access the models in the backend. Detailed API request information including the type of request or the information sent are explained in the `BackendAPI`  section. Rendered subcomponents are left out for clarity.
 
 ## Design Details
 
@@ -90,6 +124,7 @@ What part of frontend connects to what part of backend?<br/><br/>
 
 
 #### Components
+The following is a diagram of the relationship between frontend components. Blue arrows denote a routing relationship and maroon arrows denote a rendering relationship. The purple arrows denote a special user flow when an unauthenticated user uses the `UploadImage` widget and *then* authenticates to store the pill info.
 ![Component diagram](https://user-images.githubusercontent.com/38969914/67139033-56f5ce80-f286-11e9-991f-8bf2a7b669be.png)
 1. LandingPage
     - getSession()
@@ -202,6 +237,8 @@ What part of frontend connects to what part of backend?<br/><br/>
     
 
 #### Redux Reducers
+The following is a diagram of the connection between React component and Redux reducers. The circles indicate different components, as depicted above. The orange boxes indicate different reducers, and the arrow indicate a relation between the component and the reducers. 
+
 ![Reducer Diagram](https://user-images.githubusercontent.com/38969914/67139034-5826fb80-f286-11e9-8795-5c06df42f7e8.png)
 1. SessionReducer
     - Store Reducer managing end-users' session information
@@ -347,3 +384,5 @@ We will test our user stories with Travis CI.
     * added testing
 * Rev.0.2.8 2019-10-18
     * added frontend diagrams & implementation plan
+* Rev.0.2.9 2019-10-18
+    * added descriptions for Model&Control of the MVC architecture
