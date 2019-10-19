@@ -1,4 +1,5 @@
 
+
 # PillBox
 ## 15/10/2019 version 0.2
 ## System Architecture
@@ -278,8 +279,13 @@ Below is our implementation plan
 
 ## Testing Plan
 ### Unit Testing
+EVERY components, reducers, and modules will be tested BEFORE being committed. A code coverage percentile of more than 90% is expected. Unlike HW2, we will focus on making *good* tests that are robust and will capture unexpected behavior. .
+* Frontend: Jest
+* Backend: Python Unit Test
 ### Functional Testing
+EVERY API will be tested with Jasmine and Python Unit Test. We will especially check the functional behavior of our OCR API. 
 ### Acceptance & Integration Testing
+We will use Travis CI for integration testing. 
 
 ## Revision History
 
@@ -295,3 +301,5 @@ Below is our implementation plan
     * added redux action creators / components for receiving pill data after user logs in
 * Rev.0.2.6 2019-10-18
     * added notification action creator/reducer & minor modifications
+* Rev.0.2.7 2019-10-18
+    * added testing
