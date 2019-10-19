@@ -87,11 +87,10 @@ What part of frontend connects to what part of backend?<br/><br/>
 ## Design Details
 
 ### Frontend Design
-components, subcomponents, services, : block of component title v. content
- frontend relations The picture with arrows  
-TODO: delete above statements
+
 
 #### Components
+![Component diagram](https://user-images.githubusercontent.com/38969914/67139033-56f5ce80-f286-11e9-991f-8bf2a7b669be.png)
 1. LandingPage
     - getSession()
         - Checks if session cookie is in local storage
@@ -202,6 +201,26 @@ TODO: delete above statements
     - Action: setUserData
     
 
+#### Redux Reducers
+![Reducer Diagram](https://user-images.githubusercontent.com/38969914/67139034-5826fb80-f286-11e9-8795-5c06df42f7e8.png)
+1. SessionReducer
+    - Store Reducer managing end-users' session information
+    - __INVARIANT__: If unexpired session cookie is stored in local storage,  
+    it is always synchronized with cookie info managed by SessionReducer.
+    
+2. AccountReducer
+    - Reducer managing logged-in user's account information
+    - Handles and provides current user nickname and miscellaneous information.
+
+3. PillReducer
+    - Reducer managing logged-in user's pill information
+    - Handles and provides current user's pill list and specific pill detail, when asked to do so.
+
+3. NotificationReducer
+    - Reducer managing logged-in user's notification setting information
+    - Handles and provides current user's notification setting, when asked to do so.
+
+
 #### Redux Action Creators
 1. sendLogin
     - Asynchronous Action Creator called when user tries to log in
@@ -249,24 +268,6 @@ TODO: delete above statements
     - Asynchronous Action creator when user clicks on 'confirm-button' at `AccountSettings` widget
     - Updates user sign in info or name info in the backend.
 
-#### Redux Reducers
-1. SessionReducer
-    - Store Reducer managing end-users' session information
-    - __INVARIANT__: If unexpired session cookie is stored in local storage,  
-    it is always synchronized with cookie info managed by SessionReducer.
-    
-2. AccountReducer
-    - Reducer managing logged-in user's account information
-    - Handles and provides current user nickname and miscellaneous information.
-
-3. PillReducer
-    - Reducer managing logged-in user's pill information
-    - Handles and provides current user's pill list and specific pill detail, when asked to do so.
-
-3. NotificationReducer
-    - Reducer managing logged-in user's notification setting information
-    - Handles and provides current user's notification setting, when asked to do so.
-
 ### Backend API
 The following is our backend API design
 
@@ -289,11 +290,32 @@ The following is our backend API design
 
 Below is our implementation plan
 
-| Page  | Feature | Difficulty | Developer Day(s) | Sprint | Person | Challenge |
-|-------|-----|-----|------|-----|--------|-------|
-|       |     |     |      |     |        |       |
-|       |     |     |      |     |        |       |
-|       |     |     |      |     |        |       |
+| *Page*              | *Feature*                                      | *Difficulty* | *Time(Hour)* | *Sprint* | *Assignee* |
+|---------------------|------------------------------------------------|------------|------------|--------|----------|
+| Landing             | Login/signin link                              | 1          | 3          | 3      | 진선     |
+|                     | Session Module(backend)                        | 2          | 5          | 3      | 지훈     |
+| Login               | Login Feature                                  | 1          | 3          | 3      | 진선     |
+| Signin              | Signin Feature                                 | 1          | 3          | 3      | 정원     |
+| UploadWidget        | Image accepting                                | 2          | 5          | 2      | 재훈     |
+|                     | OCR API trigger                                | 3          | 10         | 3      | 재훈     |
+| ConfirmWidget       | Widget frontend                                | 2          | 3          | 3      | 지훈     |
+|                     | Parsing data from OCR API                      | 4          | 15         | 3      | 지훈     |
+| Dashboard           | Render different tabs                          | 1          | 3          | 3      | 진선     |
+| MyPills             | Implement pill component                       | 1          | 4          | 4      | 정원     |
+|                     | Implment pill list                             | 1          | 4          | 4      | 정원     |
+|                     | Notification time input widget                 | 2          | 8          | 5      | 지훈     |
+| PillData            | Implment pill data display(text)               | 1          | 4          | 4      | 재훈     |
+|                     | Implement pill data display(image)             | 2          | 5          | 4      | 재훈     |
+|                     | PillData module(backend)                       | 2          | 5          | 4      | 정원     |
+| NotificationSetting | Notification setting change                    | 1          | 3          | 4      | 진선     |
+|                     | Notification Interval accept widget(basic)     | 2          | 6          | 5      | 진선     |
+|                     | Notification Interval accept widget(complex)   | 3          | 10         | 5      | 정원     |
+| OtherSetting        | Setting change                                 | 1          | 3          | 3      | 재훈     |
+|                     | User module(backend)                           | 2          | 5          | 4      | 지훈     |
+| Notification        | Sending notification(basic)                    | 2          | 6          | 4      | 진선     |
+|                     | Sending notification(complex behavior/setting) | 3          | 10         | 4      | 진선     |
+| Common              | CSS                                            | 1          | 10         | all    | all      |
+| Common              | Logout Feature                                 | 1          | 5          | 4      | 정원     |
 
 ## Testing Plan
 ### Unit Testing
@@ -323,3 +345,5 @@ We will test our user stories with Travis CI.
     * added notification action creator/reducer & minor modifications
 * Rev.0.2.7 2019-10-18
     * added testing
+* Rev.0.2.8 2019-10-18
+    * added frontend diagrams & implementation plan
