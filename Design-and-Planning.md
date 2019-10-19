@@ -125,7 +125,8 @@ We can see which backend api each view components use to access the models in th
 
 #### Components
 The following is a diagram of the relationship between frontend components. Blue arrows denote a routing relationship and maroon arrows denote a rendering relationship. The purple arrows denote a special user flow when an unauthenticated user uses the `UploadImage` widget and *then* authenticates to store the pill info.
-![Component diagram](https://user-images.githubusercontent.com/38969914/67139033-56f5ce80-f286-11e9-991f-8bf2a7b669be.png)
+<img src="https://user-images.githubusercontent.com/38969914/67139033-56f5ce80-f286-11e9-991f-8bf2a7b669be.png" width="1000" height="650"/>
+
 1. LandingPage
     - getSession()
         - Checks if session cookie is in local storage
@@ -239,7 +240,7 @@ The following is a diagram of the relationship between frontend components. Blue
 #### Redux Reducers
 The following is a diagram of the connection between React component and Redux reducers. The circles indicate different components, as depicted above. The orange boxes indicate different reducers, and the arrow indicate a relation between the component and the reducers. 
 
-![Reducer Diagram](https://user-images.githubusercontent.com/38969914/67139034-5826fb80-f286-11e9-8795-5c06df42f7e8.png)
+<img src="https://user-images.githubusercontent.com/38969914/67139034-5826fb80-f286-11e9-8795-5c06df42f7e8.png" width="1000" height="500" />
 1. SessionReducer
     - Store Reducer managing end-users' session information
     - __INVARIANT__: If unexpired session cookie is stored in local storage,  
