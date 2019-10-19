@@ -326,36 +326,56 @@ The following is our backend API design
 
 ## Implementation Plan
 
-Below is our implementation plan
+Our feature can be divided into largely two features: OCR product label parsing and Notification sending. Each features are independent of each other(provided we mock the counterpart) and so in essence they may be developed in parallel. However we choose to focus focus on a working OCR product label parsing feature as our short term goal before the mid term report. A detailed sprintwise implementation plan is as follows
+
+Sprint 3: OCR product labeling, basic frontend structure(login, pill list, etc.)
+Sprint 4: Notification sending
+Sprint 5: Notificiation sending in accordance with advanced options
+Sprint 6: Wrapup, debug, deploy
+
+We intend to implement simple versions of features first, and then move on to advanced features. For example, regarding the NotificationInterval feature, we first confirm that the feature works at a static interval of 8 hours. After that we take user inputs to set intervals. For web notifications we first confirm the feature works with only one time per supplement, and then move on to multiple notificiations per day. This will give us a working prototype at the end of each sprint, and give us a hard ground from which we can move on to more dependent, advanced features. 
+
+The challenges to the development is as follows: 
+* We have to find an acceptable way to integrate the VisionAPI into our application
+* We have to find a way to combine parsed text boxes from labels and form a query string to send to our database. 
+* We have to find a way to effectively send notifications at designated times based on the string text we have stored in our models. 
+
+Testing is to be done alongside development. This means unit test and functional test will be performed before committing and pulling. We believe in the sprit of testing as we code, and the time we can save in the long run by having code that is (comparatively) bug free. Acceptance/Integration tests will be conducted at the end of each sprint from Sprint 4. 
+
+
+
+Below is our implementation plan. 
 
 | *Page*              | *Feature*                                      | *Difficulty* | *Time(Hour)* | *Sprint* | *Assignee* |
 |---------------------|------------------------------------------------|------------|------------|--------|----------|
-| Landing             | Login/signin link                              | 1          | 3          | 3      | 진선     |
-|                     | Session Module(backend)                        | 2          | 5          | 3      | 지훈     |
-| Login               | Login Feature                                  | 1          | 3          | 3      | 진선     |
-| Signin              | Signin Feature                                 | 1          | 3          | 3      | 정원     |
-| UploadWidget        | Image accepting                                | 2          | 5          | 2      | 재훈     |
-|                     | OCR API trigger                                | 3          | 10         | 3      | 재훈     |
-| ConfirmWidget       | Widget frontend                                | 2          | 3          | 3      | 지훈     |
-|                     | Parsing data from OCR API                      | 4          | 15         | 3      | 지훈     |
-| Dashboard           | Render different tabs                          | 1          | 3          | 3      | 진선     |
-| MyPills             | Implement pill component                       | 1          | 4          | 4      | 정원     |
-|                     | Implment pill list                             | 1          | 4          | 4      | 정원     |
-|                     | Notification time input widget                 | 2          | 8          | 5      | 지훈     |
-| PillData            | Implment pill data display(text)               | 1          | 4          | 4      | 재훈     |
-|                     | Implement pill data display(image)             | 2          | 5          | 4      | 재훈     |
-|                     | PillData module(backend)                       | 2          | 5          | 4      | 정원     |
-| NotificationSetting | Notification setting change                    | 1          | 3          | 4      | 진선     |
-|                     | Notification Interval accept widget(basic)     | 2          | 6          | 5      | 진선     |
-|                     | Notification Interval accept widget(complex)   | 3          | 10         | 5      | 정원     |
-| OtherSetting        | Setting change                                 | 1          | 3          | 3      | 재훈     |
-|                     | User module(backend)                           | 2          | 5          | 4      | 지훈     |
-| Notification        | Sending notification(basic)                    | 2          | 6          | 4      | 진선     |
-|                     | Sending notification(complex behavior/setting) | 3          | 10         | 4      | 진선     |
+| Landing             | Login/signin link                              | 1          | 3          | 3      | JinSun     |
+|                     | Session Module(backend)                        | 2          | 5          | 3      | JeeHoon     |
+| Login               | Login Feature                                  | 1          | 3          | 3      | JinSun     |
+| Signin              | Signin Feature                                 | 1          | 3          | 3      | JeongWon     |
+| UploadWidget        | Image accepting                                | 2          | 5          | 2      | JaeHun     |
+|                     | OCR API trigger                                | 3          | 10         | 3      | JaeHun     |
+| ConfirmWidget       | Widget frontend                                | 2          | 3          | 3      | JeeHoon     |
+|                     | Parsing data from OCR API                      | 4          | 15         | 3      | JeeHoon     |
+| Dashboard           | Render different tabs                          | 1          | 3          | 3      | JinSun     |
+| MyPills             | Implement pill component                       | 1          | 4          | 4      | JeongWon     |
+|                     | Implment pill list                             | 1          | 4          | 4      | JeongWon     |
+|                     | Notification time input widget                 | 2          | 8          | 5      | JeeHoon     |
+| PillData            | Implment pill data display(text)               | 1          | 4          | 4      | JaeHun     |
+|                     | Implement pill data display(image)             | 2          | 5          | 4      | JaeHun     |
+|                     | PillData module(backend)                       | 2          | 5          | 4      | JeongWon     |
+| NotificationSetting | Notification setting change                    | 1          | 3          | 4      | JinSun     |
+|                     | Notification Interval accept widget(basic)     | 2          | 6          | 5      | JinSun     |
+|                     | Notification Interval accept widget(complex)   | 3          | 10         | 5      | JeongWon     |
+| OtherSetting        | Setting change                                 | 1          | 3          | 3      | JaeHun     |
+|                     | User module(backend)                           | 2          | 5          | 4      | JeeHoon     |
+| Notification        | Sending notification(basic)                    | 2          | 6          | 4      | JinSun     |
+|                     | Sending notification(complex behavior/setting) | 3          | 10         | 4      | JinSun     |
 | Common              | CSS                                            | 1          | 10         | all    | all      |
-| Common              | Logout Feature                                 | 1          | 5          | 4      | 정원     |
+| Common              | Logout Feature                                 | 1          | 5          | 4      | JeongWon     |
 
 ## Testing Plan
+All test will be conducted in an automated manner using the tools discussed in class and in practice sessions. The automated tools allow us to cover a wider range of test items with ease. This will help us make a (relatively) safer code and save a lot of time in the long run.
+
 ### Unit Testing
 EVERY components, reducers, and modules will be tested BEFORE being committed. A code coverage percentile of more than 90% is expected. Unlike HW2, we will focus on making *good* tests that are robust and will capture unexpected behavior. Different units and external connections(database, JSON request, etc. ) will be mocked, and each units are going to be tested separately. 
 
@@ -387,3 +407,5 @@ We will test our user stories with Travis CI.
     * added frontend diagrams & implementation plan
 * Rev.0.2.9 2019-10-18
     * added descriptions for Model&Control of the MVC architecture
+* Rev.0.2.10 2019-10-18
+    * added more description for testing & implementation detail
