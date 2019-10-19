@@ -97,7 +97,7 @@ TODO: delete above statements
         
 4. UploadWidget (in LandingPage and UploadPage)
     - onUploadButtonClicked()
-        - Called when `upload-button` in landing page clicked
+        - Called when `upload-button` in upload page clicked
         - Shows browser's upload UI unit
         
     - onUploadCallback()
