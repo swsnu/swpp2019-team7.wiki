@@ -11,7 +11,7 @@
 The following is a diagram of our backend models. The lines with circles at the end indicate a one to many relationship. Lines with an arrow to the end indicate a one-to-one relationship. We have marked the foreign keys along the lines. 
 
 
-<img src="https://user-images.githubusercontent.com/40828573/67138260-8c48ef00-f27b-11e9-81ed-8179e56a380a.png" width="1000" height="450"/>
+<img src="https://user-images.githubusercontent.com/40828573/67138260-8c48ef00-f27b-11e9-81ed-8179e56a380a.png" />
 
 The description of each model is as follows
 
@@ -47,7 +47,7 @@ The description of each model is as follows
 
 ### View
 *Please zoom in on the image to see the details*. <br/><br/>
-<img src = "https://user-images.githubusercontent.com/40828573/67136767-0d958700-f266-11e9-9a32-f536491b33ae.png" width ="1000" height="450" />
+<img src = "https://user-images.githubusercontent.com/40828573/67136767-0d958700-f266-11e9-9a32-f536491b33ae.png"  />
 
 <img src = "https://user-images.githubusercontent.com/40828573/67136780-3584ea80-f266-11e9-899b-61a7df0bda78.png" width ="740" height="640" />
 <br/><br/>
