@@ -309,18 +309,18 @@ The following is a diagram of the connection between React component and Redux r
 ### Backend API
 The following is our backend API design
 
-| Model | API            | GET | POST | PUT | DELETE | PATCH |
-|-------|-----|-----|------|-----|--------|-------|
-| User | api/user/login | x | Provides session cookie | x | x | x |
-|  | api/user/signup | x | Invalidates session cookie | x | x | x |
-|  | api/user/:id | Gets user #id data | | Update user setting | x | x |
-|  | api/user     | x | Add new user | x | x | x |
-| Pill | api/pill/user_id/:id | Get pill list for user #id | Add new pill for user #id | x | x | x |
-|  | api/pill/:id | Get pill #id data | x | Update pill data | Delete the pill | x |
-| Notification | api/notification/pill_id/:id | Get notifications for specific pill | Add notification for specific pill | x | x | x |
-|  | api/notification/:id | x | x | Update notification setting | Delete Notification | x
-| Image & VisionAPILog | api/parse/image | x | Receives image and calls vision API | x | x | x |
-
+| Model                | API                  | GET                                   | POST                                | PUT                                       | DELETE              | PATCH |
+|----------------------|----------------------|---------------------------------------|-------------------------------------|-------------------------------------------|---------------------|-------|
+| User                 | api/user/login       | x                                     | Provides session cookie             | x                                         | x                   | x     |
+|                      | api/user/signup      | x                                     | Invalidates session cookie          | x                                         | x                   | x     |
+|                      | api/user/:id         | Gets user #id data                    |                                     | Update user setting                       | x                   | x     |
+|                      | api/user             | x                                     | Add new user                        | x                                         | x                   | x     |
+| Pill                 | api/pill/user_id/:id | Get pill list for user #id            | Add new pill for user #id           | x                                         | x                   | x     |
+|                      | api/pill/:id         | Get pill #id data                     | x                                   | Update pill data                          | Delete the pill     | x     |
+| NotificationSetting  | api/notisetting/:id  | Get notification setting for user #id | x                                   | Update notification setting               | x                   | x     |
+| WebNotification      | api/webnoti          | x                                     | Add new webnotification             | x                                         | Delete Notification | x     |
+|                      | api/webnoti/:id      | Get webnotifications of user #id      | x                                   | Update webnotification of user #id's list | x                   | x     |
+| Image & VisionAPILog | api/parse/image      | x                                     | Receives image and calls vision API | x                                         | x                   | x     |
 
 ### Deployment Plan
 
