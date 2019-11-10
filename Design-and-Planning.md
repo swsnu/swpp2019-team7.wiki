@@ -311,10 +311,10 @@ The following is our backend API design
 
 | Model                | API                  | GET                                   | POST                                | PUT                                       | DELETE              | PATCH |
 |----------------------|----------------------|---------------------------------------|-------------------------------------|-------------------------------------------|---------------------|-------|
-| User                 | api/user/login       | x                                     | Provides session cookie             | x                                         | x                   | x     |
+| User                 | api/user/signin       | x                                     | Provides session cookie             | x                                         | x                   | x     |
 |                      | api/user/signup      | x                                     | Invalidates session cookie          | x                                         | x                   | x     |
-|                      | api/user/:id         | Gets user #id data                    |                                     | Update user setting                       | x                   | x     |
-|                      | api/user             | x                                     | Add new user                        | x                                         | x                   | x     |
+|                      | api/user/signout         | Signs user out                   | x                                    | x                       | x                   | x     |
+|                      | api/user/:id         | Gets user #id data                    | x                                    | Update user setting                       | x                   | x     |                                        | x                   | x     |
 | Pill                 | api/pill/user_id/:id | Get pill list for user #id            | Add new pill for user #id           | x                                         | x                   | x     |
 |                      | api/pill/:id         | Get pill #id data                     | x                                   | Update pill data                          | Delete the pill     | x     |
 | NotificationSetting  | api/notisetting/:id  | Get notification setting for user #id | x                                   | Update notification setting               | x                   | x     |
