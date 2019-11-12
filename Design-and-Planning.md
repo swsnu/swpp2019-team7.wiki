@@ -309,18 +309,60 @@ The following is a diagram of the connection between React component and Redux r
 ### Backend API
 The following is our backend API design
 
-| Model                | API                  | GET                                   | POST                                | PUT                                       | DELETE              | PATCH |
-|----------------------|----------------------|---------------------------------------|-------------------------------------|-------------------------------------------|---------------------|-------|
-| User                 | api/user/signin       | x                                     | Provides session cookie             | x                                         | x                   | x     |
-|                      | api/user/signup      | x                                     | Invalidates session cookie          | x                                         | x                   | x     |
-|                      | api/user/signout         | Signs user out                   | x                                    | x                       | x                   | x     |
-|                      | api/user/:id         | Gets user #id data                    | x                                    | Update user setting                       | x                   | x     |                                        | x                   | x     |
-| Pill                 | api/pill/user_id/:id | Get pill list for user #id            | Add new pill for user #id           | x                                         | x                   | x     |
-|                      | api/pill/:id         | Get pill #id data                     | x                                   | Update pill data                          | Delete the pill     | x     |
-| NotificationSetting  | api/notisetting/:id  | Get notification setting for user #id | x                                   | Update notification setting               | x                   | x     |
-| WebNotification      | api/webnoti          | x                                     | Add new webnotification             | x                                         | Delete Notification | x     |
-|                      | api/webnoti/:id      | Get webnotifications of user #id      | x                                   | Update webnotification of user #id's list | x                   | x     |
-| Image & VisionAPILog | api/parse/image      | x                                     | Receives image and calls vision API | x                                         | x                   | x     |
+| Model                | API                           | GET                                   | POST                                | PUT                                       | DELETE              | PATCH |
+|----------------------|-------------------------------|---------------------------------------|-------------------------------------|-------------------------------------------|---------------------|-------|
+| User                 | api/user/signin/              | x                                     | Processes user signin               | x                                         | x                   | x     |
+|                      | api/user/signout/             | Signs out user                        | x                                   | x                                         | x                   | x     |
+|                      | api/user/signup/              | x                                     | Adds new user                       | x                                         | x                   | x     |
+|                      | api/user/                     | x                                     | x                                   | Updates setting of user #id               | x                   | x     |
+|                      | api/user/noti-setting/         | x                                     | x                                   | Updates notisetting of user #id           | x                   | x     |
+|                      | api/token                     | x                                     | x                                   | x                                         | x                   | x     |
+| Pill                 | api/pill/                     | Get pill list for user            |                                     | x                                         | x                   | x     |
+|                      | api/pill/:pill_id                  | x                         | Add new pill for user               | Update pill data                          | Delete the pill     | x     |
+| WebNotification      | api/webnoti/| Get web notification list for user    | x                                   | |  | x     |
+| | api/webnoti/:pill_id | x      | x                                   | Update webnotification of pill #pill_id |  | x     |
+| Image & VisionAPILog | api/parse/image               | x                                     | Receives image and calls vision API | x                                         | x                   | x     |
+
+For each model, the JSON format should be as follows
+* User: `{email: string, name: string, password: string}`
+* Pill: `{pill_id: integer,` 
+`take_method, product_name, expiration_date, functions, store_method, company_name, standards, precautions, take_method_preprocessed: all string}`
+* NotificationSetting: `{enable_noti: boolean, enable_segregate: boolean, enable_kakao: boolean}`
+* WebNotification: `{activated: boolean, datetime: string}` 
+	* `datetime` takes form of any of the following examples: `[[900], [900, 1900], [900, 1300, 1900]]`
+* Image & Vision: 
+
+The implementation detail of the API should be as follows
+* POST `api/user/signin/`:
+
+	If successful, log in and return `NotificationSetting` of the user with `200` If fail, respose with `401`
+* GET `api/user/signout/`:
+
+	If the user is authenticated, log out and respond with `204` If user is not authenticated, respond with `401`
+* POST `api/user/signup/`:
+
+	Create a user with the information given and respond with `201`
+* PUT `api/user/`:
+
+	Modify the user setting given by input JSON and respond with `200`
+* PUT `api/user/noti-setting/`:
+
+	Modify the user's notification settings given by input JSON and respond with `200`
+* GET `api/pill/`:
+
+	Get a list of `Pill` conected with the user (obtained to request.user) and respond with `200`
+* POST `api/pill/pill_id/`:
+
+	Add a pill of `pill_id` (this is a global, DB wise index) to the user's pill list. Respond with `201` If pill already exists in user's list, respond with `400`
+* DELETE `api/pill/pill_id/`:
+
+	Delete a pill of `pill_id` from user's pill list. Respond with `204` If pill doesn't exist in user's list return `400`
+* GET`api/web-noti/`:
+
+	Get a list of `WebNotification` model of user and respond with `200`
+* PUT `api/web-noti/pill_id/`:
+
+	Modify the web notification setting of specific `pill_id` given by input JSON and respond with `200` If pill doesn't exist in user's list return `400`
 
 ### Deployment Plan
 
