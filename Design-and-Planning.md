@@ -2,7 +2,7 @@
 
 
 # PillBox
-## 15/10/2019 version 0.2
+## 15/10/2019 version 0.4
 ## System Architecture
 
 <img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="680" height="360" />
@@ -451,3 +451,5 @@ We will test our user stories with Travis CI.
     * added descriptions for Model&Control of the MVC architecture
 * Rev.0.2.10 2019-10-18
     * added more description for testing & implementation detail
+* Rev.0.4.1 2019-11-12
+    * edited backend API to match current development status
