@@ -1,7 +1,7 @@
 
 # PillBox
 
-## 05/10/2019 version 0.1
+## 05/10/2019 version 1.0
 
 ## Project Abstract
 __PillBox__ is a health supplement management application that helps people manage their health supplements. Taking supplements is a good habit, but there is definitely quite some stress associated with this habit. Having to regularly remember taking supplements is definitely a burden. Checking the supplement label to find medication information and expiration date is even more stressful. We provide automatic reading and notification generating features to relieve users of this pain. __PillBox__ is a simple yet effective concept that provides solutions to real world problems. We expect future expansion of the idea into other areas such as medicine, cosmetics, or food. 
@@ -606,3 +606,5 @@ User Interface mockup looks as following:
 	* Final version for Sprint 1
 * Rev.0.1.1 2019-12-15
     * Modified Kakaotalk Notification to Telegram Feature, as dev-related decisions have changed
+* Rev.1.0.0 2019-12-17
+    * Modified contents to match final project spec
