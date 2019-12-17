@@ -265,72 +265,110 @@ The following is a diagram of the relationship between frontend components. Blue
 
 #### Redux Reducers
 The following is a diagram of the connection between React component and Redux reducers. The circles indicate different components, as depicted above. The orange boxes indicate different reducers, and the arrow indicate a relation between the component and the reducers. 
-
-<img src="https://user-images.githubusercontent.com/38969914/67139034-5826fb80-f286-11e9-8795-5c06df42f7e8.png" width="1000" height="500" />
-1. SessionReducer
-    - Store Reducer managing end-users' session information
-    - __INVARIANT__: If unexpired session cookie is stored in local storage,  
-    it is always synchronized with cookie info managed by SessionReducer.
-    
-2. AccountReducer
+#### Redux Reducers
+The following is a diagram of the connection between React component and Redux reducers. The circles indicate different components, as depicted above. The orange boxes indicate different reducers, and the arrow indicate a relation between the component and the reducers. 
+ 
+1. UserReducer
     - Reducer managing logged-in user's account information
     - Handles and provides current user nickname and miscellaneous information.
 
-3. PillReducer
+2. PillReducer
     - Reducer managing logged-in user's pill information
     - Handles and provides current user's pill list and specific pill detail, when asked to do so.
 
-3. NotificationReducer
+3. NotiReducer
     - Reducer managing logged-in user's notification setting information
     - Handles and provides current user's notification setting, when asked to do so.
+    
+4. IntervalSettingReducer
+    - Reducer that manages each user's notification interval configuration
+    - Holds and manipulates stored list of {start_time, send_time, end_time} per each notification interval.
+    
+5. DialogReducer
+    - Reducer that manages end-user UI state of alert dialog
+    - Is compatible with Material UI alert dialog state
+    
+6. DashboardReducer
+    - Reducer that manages end-user UI state for currently showing page under dashboard
+    - Is compatible and interacts with Material UI based components
 
 
 #### Redux Action Creators
-1. sendLogin
+1. signinUser
     - Asynchronous Action Creator called when user tries to log in
     - Sends email & password to backend, and receives login `success | failure` status,  
     along with `session cookie`.
 
-2. sendSignUp
+2. signupUser
     - Asynchronous Action Creator called when user tries to sign up
     - Sends account information to backend, and receives signup `success | failure` status
     
-3. sendImageForParsing
-    - Called when user uploads image in `UploadWidget`
-    - Sends serialized image file to backend, and asynchronously receives fetched commodity 
-    data.
+3. signoutUser
+    - Asynchronous Action Creator called when user tries to log out
+    - Sends account information to backend, and receives signup `success | failure` status
+    
+4. getUserInfo
+    - Asynchronous Action Creator to fetch user based data from backend
+    - Sends user information to backend, and receives user information along with status code
 
-4. getUserPills
-    - Asynchronous Action Creator called automatically when user successfully logs in and redirected to 'My Pills'
-    - Gets all the pill data with the corresponding user ID
+5. editUserInfo
+    - Asynchronous Action Creator to modify user based data in backend
+    - Sends user information to backend and receives modification `success | failure` status
+    
+6. editNoti
+    - Called to edit notification configuration information of the logged in user
+    - Sends notification configuration to modify and receives `success | failure` status
+    
+7. registerUserDevice
+    - Called when user logs in, and sends his/her device information to backend
+    - Sends received FCM token to backend and receives status accordingly
+    
+8. deleteUserDevice
+    - Called to delete user's physical device after signing out
+    - Sends user id with the token to delete the user's associated device from backend
+    
+9. getUserPills
+    - Called to retrieve logged in user's registered pill information
+    
+10. addUserPill
+    - As name suggests, called to add new pill to the logged in user
+    
+11. addLazyPill
+    - Called to first handle the demo widget's product, then to add it to the logged in user
+    
+12. setNewPill
+    - Called to modify the new pill status in frontend
+    
+13. setRenderCustomPill
+    - Called to set the primary custom pill to render to the dashboard
+    
+14. setImageId
+    - Asynchronous Action Creator called to set a new image id associated with a pill
+    
+15. addUserPillImage
+    - Asynchronous Action Creator to register new pill image to the added pill
+    
+16. deleteUserPill
+    - Called to remove the given pill from the user's registered pill list
+    
+17. getPill
+    - Called to get all registered pill list in the database for auto-completed search list
 
-5. addUserPill
-    - Asynchronous Action Creator called when user confirms that the parsed data is correct (by pressing the 'save' button)
-    - Sends user information to backend and links it with the existing pill data
+18. getWebNoti
+    - Called to get the current user's web notification setting configuration status from the backend
+    
+19. editWebNoti
+    - Paired with getWebNoti, used to modify the logged in user's web notification configuration
 
-6. deleteUserPill
-    - Asynchronous Action Creator called when user clicks the `delete-pill-button` in the user's pill list
-    - Sends user information to backend and removes the link the user had with the existing pill data
+20. handleDialogClose
+    - Called to manage the logged in user's UI status, to close the opened alert dialog
+    
+21. handleDialogReset
+    - Paired with handleDialogReset, used to open the alert dialog for the logged in user
+    
+22. changeDashBoard
+    - Used for managing the end-user's UI status, to change the currently showing dashboard page
 
-7. editUserPill
-    - Asynchronous Action Creator called when user changes scheduled notification time of a pill and clicks the `confirm-manage-button`
-    - Sends pill information to backend and updates the notification time
-
-7. getPillData
-    - Asynchronous Action Creator called when user clicks a certain pill in the user's pill list
-    - Sends requested pill's id and gets the details from the backend
-
-8. getNotificationSetting
-    - Asynchronous Action creator called when `NotificationSetting` has been rendered
-    - Gets the notification settings of the user
-
-9. editNotificationSetting
-    - Asynchronous Action creator called when user clicks on '*-on-button' or `*-off-button` at `NotificationSetting` page
-    - Sends user notification setting to backend and updates the notification settings.
-
-10. setUserData
-    - Asynchronous Action creator when user clicks on 'confirm-button' at `AccountSettings` widget
-    - Updates user sign in info or name info in the backend.
 
 
 ### Backend API
