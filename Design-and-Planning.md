@@ -491,6 +491,15 @@ The implementation detail of the API should be as follows
 
 
 ### Deployment Plan
+![Copy of Sprint2-Poster Archi](https://user-images.githubusercontent.com/38969914/71001835-7348a700-2121-11ea-92c3-7b606bccfab9.png)
+
+Deployment is done through `Nginx`. The specific details are as follows
+* The domain name is `https://www.pillbox.me`. SSL encryption is supported for secure connection. 
+* Backend server is built on `MySQL` for better security and robust response to a multitude of users
+* `uWSGI is used to connect the `django` backend with `Nginx`. 
+* The system uses `Firebase BAAS`, `Telegram Bot`, and `Google Cloud Vision API` as its external services. These services are triggered from the frontend/backend service(React/django), respectively. They are given the domain address, rather than `localhost`, to refer to. 
+* Within frontend code, we need to change respective places refering to backend from `localhost:8000` to our domain address. 
+
 
 ## Implementation Plan
 
@@ -581,3 +590,5 @@ We will test our user stories with Travis CI.
     * edited backend API to match current development status
 * Rev.0.5.0 2019-12-17
     * edited backend API to match the final project specifications
+* Rev.1.0.0 2019-12-17
+    * edited frontend API to match final project specifications & add deployment plan info
