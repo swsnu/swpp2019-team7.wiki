@@ -2,10 +2,10 @@
 
 
 # PillBox
-## 15/10/2019 version 0.4
+## 17/12/2019 ver 1.0
 ## System Architecture
 
-<img src= "https://user-images.githubusercontent.com/40828573/67136772-15552b80-f266-11e9-8a26-13f9bf2cdbd0.png" width="680" height="360" />
+![Copy of Sprint2-Poster ver](https://user-images.githubusercontent.com/38969914/70997899-59a36180-2119-11ea-9d4d-7ba699db8a80.png)
 
 ### Model
 The following is a diagram of our backend models. The lines with circles at the end indicate a one to many relationship. Lines with an arrow to the end indicate a one-to-one relationship. We have marked the foreign keys along the lines. 
@@ -114,7 +114,8 @@ The description of each model is as follows
 ### Controller
 The following is a diagram of the relation between the frontend `view` and the backend `model`.
 
-<img src="https://user-images.githubusercontent.com/40828573/67138200-d54c7380-f27a-11e9-865c-812123fece09.png" width ="740" height="410" />
+![Copy of Sprint2-Page-5](https://user-images.githubusercontent.com/38969914/70998565-fa465100-211a-11ea-9b15-028720ac5b36.png)
+
 
 We can see which backend api each view components use to access the models in the backend. Detailed API request information including the type of request or the information sent are explained in the `BackendAPI`  section. Rendered subcomponents are left out for clarity.
 
