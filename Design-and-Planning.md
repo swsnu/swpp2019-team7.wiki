@@ -1,6 +1,7 @@
 
 
 
+
 # PillBox
 ## 17/12/2019 ver 1.0
 ## System Architecture
@@ -58,6 +59,7 @@ The description of each model is as follows
 <br/><br/>
 
 #### 1. Landing Page For Unregistered Users
+![image](https://user-images.githubusercontent.com/38969914/71004887-f9ff8300-2125-11ea-8a72-a280c091c1f2.png)
  * Landing page for unregistered users. 
  * Users can either:
      * Sign Up 
@@ -79,11 +81,12 @@ The description of each model is as follows
 
 
 #### 3. Image Upload Page
- * Shows Camera box that is used to take a picture of a user's pill labels. 
- * A user can also drag a pre-taken picture to the Camera box. Dragging an image will automatically start up the OCR program.
- * Clicking on Upload button will take a picture, and start up the OCR program. <br/><br/>
+![image](https://user-images.githubusercontent.com/38969914/71004965-1ac7d880-2126-11ea-99c7-87e23d38d942.png)
+ * User can either drag a pre-taken picture to the box or take a picture and upload it on the point. Dragging an image will automatically start up the OCR program.
+ * Clicking on Confirm button will take a picture, and start up the OCR program. <br/><br/>
 
 #### 4. Label Parsing Page
+![image](https://user-images.githubusercontent.com/38969914/71005212-97f34d80-2126-11ea-8c1b-37942b4ed906.png)
  * Shows the image uploaded by the user. 
  * Shows retrieved pill information. 
  * Shows `Save`, `Check Again`, and `Cancel` buttons:
@@ -92,6 +95,7 @@ The description of each model is as follows
      * Hitting on `Cancel` will redirect a logged-in user back to the *My Pills Page*, whereas it will redirect an unregistered / logged-out user back to the *Image Upload Page*.<br/><br/>
 
 #### 5. My Pills Page - Lading Page For Registered Users 
+![image](https://user-images.githubusercontent.com/38969914/71004926-0aaff900-2126-11ea-9003-73f5eb616532.png)
  * Shows sidebar that can redirect a user to Account Setting, Notification Setting.
  * Shows pill items with pill image, pill name, and pill taking schedule. 
  * Show notification `on/off` switch at the top of page for all notifications.
@@ -103,9 +107,12 @@ The description of each model is as follows
  * A new pill item can be added by hitting on the Plus button that reads `Add Pills`. A user will be redirected to Image Upload Page.<br/><br/>
 
 #### 6. Pill Detail Page
- * Shows pill image (uploaded by the user), manufacturer, expiration date, effects, cautions, and customized notification times.<br/><br/>
+![image](https://user-images.githubusercontent.com/38969914/71005312-cc670980-2126-11ea-8cd7-a84fe3888387.png)
+
+* Shows pill image (uploaded by the user), manufacturer, expiration date, effects, cautions, and customized notification times.<br/><br/>
  
 #### 7. Notification Settings Page
+![image](https://user-images.githubusercontent.com/38969914/71005343-da1c8f00-2126-11ea-9b70-419bcb62b306.png)
  * Shows different Enable Notification switches.
  * Shows Set Notification Time Interval timeline.
  * Shows Set Individual Notification options for each of user's pills.
@@ -116,10 +123,13 @@ The description of each model is as follows
  * Clicking on save button at interval/ individual notification respectively saves interval/ individual notification instance. <br/><br/>
 
 #### 8. Account Settings Page
+![image](https://user-images.githubusercontent.com/38969914/71005363-e4d72400-2126-11ea-88b6-9e3beb79eab9.png)
  * Shows input field for `Email`, `Password`, and `Name`.
  * Hitting on `Modify` saves modified user information.<br/><br/>
 
 #### 9. Telegram Setting Page
+![image](https://user-images.githubusercontent.com/38969914/71005377-eacd0500-2126-11ea-8736-7559e78a5425.png)
+
  * Shows input boxes for users' Telegram account to hook up to their PillBox account. 
  * Shows authentication token which is sent from Telegram PillBox chatbot.
  * Clicking on save button will send authentication token back to PillBox page.
