@@ -125,116 +125,132 @@ We can see which backend api each view components use to access the models in th
 
 #### Components
 The following is a diagram of the relationship between frontend components. Blue arrows denote a routing relationship and maroon arrows denote a rendering relationship. The purple arrows denote a special user flow when an unauthenticated user uses the `UploadImage` widget and *then* authenticates to store the pill info.
-<img src="https://user-images.githubusercontent.com/38969914/67139033-56f5ce80-f286-11e9-991f-8bf2a7b669be.png" width="1000" height="650"/>
+![Untitled Diagram-Page-1 (1)](https://user-images.githubusercontent.com/38969914/70997506-96bb2400-2118-11ea-985b-73b3c055ff28.png)
+
 
 1. LandingPage
-    - getSession()
-        - Checks if session cookie is in local storage
-        - Retrieves cookie if exists, else return null
-
-    - onLoginClicked()
-        - Pops up the LoginWidget
-
-    - onSignUpClicked()
-        - Pops up the SignupWidget
+    The landing page only renders other components(UploadWidget and Header)
         
-2. LoginWidget (in LandingPage)
-    - onLoginButtonClicked()
+2. Login
+    - onChangeEmail()
+        - Called when `email` input typed
+        - Action: change the `email` state of the container
+    - onChangePassword()
+        - Called when `password` input typed
+        - Action: change the `password` state of the container
+    - onClickLoginButton()
         - Called when email / password input typed, and `login-button` clicked
-        - Action: sendLogin
+        - Action: Calls action `signinUser`
+    - onClickSignupLink()
+        - Called when `signup-link` is called (Don't have an account? signup)
+        - Action: redirect to Signup page
         
-3. SignUpWidget (in LandingPage)
-    - onSignupButtonClicked()
-        - Called when email / password input typed, and `signup-button` clicked
-        - Action: sendSignUp
+3. Signup
+    - onClickSignupButton()
+        - Called when `email` / `password` / `confirm-password` input typed, and `signup-button` clicked
+        - Action: checks if the input are valid(regex). Calls action `signupUser` 
         
 4. UploadWidget (in LandingPage and UploadPage)
-    - onUploadButtonClicked()
-        - Called when `upload-button` in upload page clicked
-        - Shows browser's upload UI unit
-        
-    - onUploadCallback()
-        - Called when image file selected from browser's upload UI unit
-        - Fetches image file from local directory
-        - Action: SendImageForParsing
-5. DashboardPage
+    - onClickUploadButton()
+        - Called when `upload-button` is clicked
+        - Triggers the upload process of the `image pond` external component. Calls Demowidget's `getNewPillId`, `updateProductInfo`, `toggleResultModal`, and `getImageId` in order
+5. DemoWidget  
+    Widget to upload image. Shows result through `modal` from `material-ui`.
+	- getNewPillId()
+		- calls `setNewPill(id)` action where id is the result from UploadWidget.
+	- getImageId()
+		- calls `setImageId(id)` action where id is the result from UploadWidget.
+	- updateProductInfo()
+		- Takes the response from UploadWidget and saves the pill info to current state.
+	- onAddNewPill()
+		- calls `addUserPill` action where id is the result from uploadWidget.
+	- toggleAcceptPill()
+		- redirects user to `/login` page
+	- toggleResultModal()
+		- Opens(closes) the result modal
+	- toggleCustomPill()
+		- redirects user to `/custompilladd` page
+
+6. DashboardPage
 	Landing page for existing users. Renders different subpages within this page. 
-	- onAccountSettingClick()
-		- Called when `account-setting-label` has been clicked
-		- Renders the `AccountSetting` widget
-	- onNotificationSettingClick()
-		- Called when `notification-setting-label` has been clicked
-		- Renders the `NotificationSetting` widget
-	- onMyPillsClick()
-		- Called when `mypills-label` has been clicked
-		- Renders the  `MyPill` widget
-	- onOtherSettingsClick()
-		- Called when `other-settings-label` has been clicked
-		- Renders the `OtherSetting` widget (tentative)
+	The rendering decision is made by refering to an index stored at redux store
+	- onChangeDashboard()
+		- Calls the `changeDashboard` action and sets the index to render in redux store
 
-6. NotificationSetting Widget (in Dashboard page)
-	- onEnableNotificationOnClick()
-		- Called when `enable-notification-on-button`  has been clicked
-		- Enables notification sending for the user
-		- Changes display highlight of on/off to on. (Same for all buttons below)
-	- onEnableNotificationOffClick()
-		- Called when `enable-notification-off-button` has been clicked
-		- Disables notification sending for the user
-		- Changes display highlight of on/off to off. (Same for all buttons below)
-	- onEnableIntervalOnClick()
-		- Called when `enable-interval-on-button`  has been clicked
-		- Enables interval notification sending feature for the user
-		- Disabled when above `enable-notification-on-button` is clicked
-	- onEnableIntervalOffClick()
-		- Called when `enable-interval-off-button` has been clicked
-		- Disables interval notification sending feature for the user
-	- onKakaoNotificationOnClick()
-		- Called when `kakao-notification-on-button`  has been clicked
-		- Enables KakaoTalk notification sending feature for the user
-		- Disabled when above `enable-notification-on-button` is clicked
-	- offKakaoNotificationOnClick()
-		- Called when `kakao-interval-off-button` has been clicked
-		- Disables KakaoTalk notification sending feature for the user
+7. NotificationSetting Widget (in Dashboard page)
+	Displays user notification setting & notification time for individual pills. 
+	
+8. SettingItem
+    Displays the name and on/off of a single notification setting
+	- toggleChecked():
+		- Called when `onoff-switch` is clicked
+		- Calls `editNoti` action which changes the notification setting from on/off to off/on
+		
+9. MyPill Widget
+    Works as a container for a list of 'PillComponent's. Shows a `material-ui Dialog` for adding pills, which renders `UploadWidget`
+    - addPillHandler():
+	    - Called when `add-new-pill-button` is clicked. 
+	    - Open a `material-ui Dialog` which will render the usual `UploadWidget`
+    - closeAddPillHandler():
+	    - Called when `close-dialog` is clicked
+	    - Close the `material-ui Dialog`
+    - onClickManualButton():
+	    - Called when `add-pill-manually` is clicked
+	    - Redirect to `/manuallyadd`
 
-7. MyPill Widget
-    Works as a container for a list of 'PillComponent's
-
-8. PillComponent (on MyPill Widget)
-	Pill item to show on the pill list in `MyPill`
-	- onDeletePillClick()
+10. PillComponent (on MyPill Widget)
+	Pill item to show each of the pill in the pill list in `MyPill`
+	- onClickDeletePillButton()
         - Called when `delete-pill-button` has been clicked
-        - Action: deleteUserPill
-        - Removes the selected pill from the pill list
-    - onPillClick()
+        - Action: call `deleteUserPill` action and delete the pill from the user
+    - onClickPillHandler()
         - Called when the user clicks a pill item on the pill list
-        - Renders the `PillData` widget
-    - onManageSchedulePillClick()
-        - Called when `manage-pill-button` has been clicked
-        - Expands the pill item box and loads the NotiTimeInput component
-    - onGetPillData()
-        - Called as soon as this widget is mounted
-        - Action: getPillData
+        - Action: call `getPill` and get pill detail from backend. 
+        - Call `changeDashboard` and make `Dashboard` render `pillDetail`
 
-9. PillDataWidget
-    Shows pill data in detail
-    - onGetPillData()
-        - Called as soon as this widget is mounted
-        - Action: getPillData
+11. PillDetail
+    Shows pill data in detail. Get the pill detail from redux store
+    - onChangeImage()
+	    - Called when `askUpload` has been clicked
+	    - Action: query for new image to change the original image of the pill
+    - goBackHandler()
+        - Called when `go-back-button` has been clicked
+        - Action: Call `changeDashboard` and make `Dashboard` render `MyPill`
         
 
-10. NotiTimeInput
-    Manages pill notification schedule. Contains several input fields for hourly schedule and shows the intake method for the pill (stored in the backend)
-    - onGetPillIntakeMethod()
-        - Called as soon as this component is mounted
-        - Action: getPillData
-    - onSetPillSchedule()
-        - Called as soon as the user clicks the `confirm-button` after inputting the schedule he or she wants to take the pill
+12.  PillNoti
+     Manages pill notification schedule. Displays and edits what time each notification is to be made through `material-ui KeyboardTimePicker`. Maintains time of a pill in container state until write to backend
+     
+	 - editTimeHandler()
+        - Called when time is edited in `KeyboardTimePicker`
+        - Action: Sets the current state to reflect new time
+	 - onClickEditButton()
+        - Called as when `edit-button` is clicked. 
+        - Action:Triggers edit mode(can change time through `KeyboardTimePicker`) on
+	 - onDeletePillNoti()
+       - Called when `delete-pillnoti-button` is clicked.
+       - Action: delete a specific time item. from current state
+     - onConfirm()
+	     - Called when `done-button` is clicked
+	     - Action: call `editWebnoti` action and apply change to backend
+     - onCancel()
+	     - Called when `cancel-edit-button` is clicked
+	     - Action: restore all changes from container state
+     - onAddPillNoti()
+	     - Called when `add-button` is clicked
+	     - Action: Add a new notification time to current pill through current state
 
-11. AccountSetting Widget
+14. AccountSetting 
     Page for changing email, password, and name
-    - onConfirmChange()
-        - Called when user clicks on 'confirm-button' after editting user info
-    - Action: setUserData
+    - onEditInfoButtonClick()
+        - Called when user clicks on `confirm-button` after editting user info
+        - Action: Confirm user has input accordingly to regex and call `editUserInfo` action
+    
+15. TelegramSetting
+    Page for registering telegram account and receiving Telegram token
+    - onEditButtonClick()
+        - Called when user clicks on `submit-button` after editting user info
+        - Action: call `registerTelegramAccount` action. Verify telegram account and display token from telegram server
     
 
 #### Redux Reducers
