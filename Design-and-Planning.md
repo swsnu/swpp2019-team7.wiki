@@ -306,6 +306,7 @@ The following is a diagram of the connection between React component and Redux r
     - Asynchronous Action creator when user clicks on 'confirm-button' at `AccountSettings` widget
     - Updates user sign in info or name info in the backend.
 
+
 ### Backend API
 The following is our backend API design
 
@@ -316,12 +317,21 @@ The following is our backend API design
 |                      | api/user/signup/              | x                                     | Adds new user                       | x                                         | x                   | x     |
 |                      | api/user/                     | x                                     | x                                   | Updates setting of user #id               | x                   | x     |
 |                      | api/user/noti-setting/         | x                                     | x                                   | Updates notisetting of user #id           | x                   | x     |
-|                      | api/token                     | x                                     | x                                   | x                                         | x                   | x     |
+|                      | api/token/                    | x                                     | x                                   | x                                         | x                   | x     |
+| Vision               | api/vision/                   | x                                     | Receives and sends image to google  | Change user's image to given one          | Delete user's image  | x     |
 | Pill                 | api/pill/                     | Get pill list for user            |                                     | x                                         | x                   | x     |
-|                      | api/pill/:pill_id                  | x                         | Add new pill for user               | Update pill data                          | Delete the pill     | x     |
-| WebNotification      | api/webnoti/| Get web notification list for user    | x                                   | |  | x     |
-| | api/webnoti/:pill_id | x      | x                                   | Update webnotification of pill #pill_id |  | x     |
-| Image & VisionAPILog | api/parse/image               | x                                     | Receives image and calls vision API | x                                         | x                   | x     |
+|                      | api/pill/:pill_id/                 | x                         | Add new pill for user               | Update pill data                          | Delete the pill     | x     |
+|                      | api/allpills/                 | Sends all pills to user             | x                                     | x                                         | x                   | x     |
+| NotiSetting          | api/noti-setting/             | Sends user's notification setting   | x                                     | x                                         | x                   | x     |
+| FCMDevice            | api/registerdevice/           | x                                     | Registers user's device             | x                                         | Delete user's device  | x     |
+| TelegramChatbot      | api/telegram/                 | Receives telegram chat message        | Sends telegram chat message         | x                                         | x                   | x     |
+| TelegramUser         | api/register-telegram/        | x                                     | Registers telegram user account     | x                                         | x                   | x     |
+| WebNotification      | api/webnoti/                  | Get web notification list for user    | x                                   | |  | x     |
+|                      | api/webnoti/:pill_id/         | x      | x                                   | Update webnotification of pill #pill_id |  | x     |
+| NotificationInterval | api/notification-interval/    | Sends user's notification intervals   | Registers user's notification intervals  | Modifies notification intervals   | Deletes notification intervals   | x     |
+|                      | api/notification-in-interval/:interval_id/   | Sends user's all notifications in the interval                      | x                                   | x       | x           | x     |
+
+
 
 For each model, the JSON format should be as follows
 * User: `{email: string, name: string, password: string}`
@@ -330,7 +340,11 @@ For each model, the JSON format should be as follows
 * NotificationSetting: `{enable_noti: boolean, enable_segregate: boolean, enable_kakao: boolean}`
 * WebNotification: `{activated: boolean, datetime: string}` 
 	* `datetime` takes form of any of the following examples: `[[900], [900, 1900], [900, 1300, 1900]]`
-* Image & Vision: 
+* Vision: `{filepond: binary file}`
+* FCMDevice: `{token: FCM_Token}`
+* TelegramChatbot: `{chat_id: int, username: string, message: string, image: binary file}`
+* TelegramUser: `{telegram_username: string, telegram_first_name: string, telegram_last_name: string}`
+* NotificationInterval: `{send_time: string time, start_time: string time, end_time: string time}` 
 
 The implementation detail of the API should be as follows
 * POST `api/user/signin/`:
@@ -348,6 +362,15 @@ The implementation detail of the API should be as follows
 * PUT `api/user/noti-setting/`:
 
 	Modify the user's notification settings given by input JSON and respond with `200`
+* POST `api/vision/`:
+
+    Retrieve image file from binary file, and associates it with the user. Respond with `200`
+* PUT `api/vision/`:
+
+    Modifies the user's registered image on this pill to the given image file. Respond with `200`
+* DELETE `api/vision/`:
+
+    Deletes the associated user's image from DB, and respond with `200`
 * GET `api/pill/`:
 
 	Get a list of `Pill` conected with the user (obtained to request.user) and respond with `200`
@@ -357,12 +380,46 @@ The implementation detail of the API should be as follows
 * DELETE `api/pill/pill_id/`:
 
 	Delete a pill of `pill_id` from user's pill list. Respond with `204` If pill doesn't exist in user's list return `400`
+* GET `api/allpills/`:
+
+    Sends all pills in the dataset, and respond with `200`. Respond with `401` if user is not authenticated.
+* POST `api/registerdevice/`:
+
+    Receives FCM token from the request, and registers it with foreign key User. Respond with `200`
+* DELETE `api/registerdevice/`:
+
+    Delete the given users token from the request, and respond with `200`
+* GET `api/telegram/`:
+
+    Sends back the authenticated user's registered telegram, and respond with `200`. If user does not have any associated telegram account, respond with `404`
+* POST `api/telegram/`:
+
+    Logic for sending response chat messages from chatbot to telegram users. Always respond with `200`, since telegram API requires to do so.
+* POST `api/register-telegram/`:
+
+    Registers the given telegram account information with the requested user. Respond with `200`
 * GET`api/web-noti/`:
 
 	Get a list of `WebNotification` model of user and respond with `200`
 * PUT `api/web-noti/pill_id/`:
 
 	Modify the web notification setting of specific `pill_id` given by input JSON and respond with `200` If pill doesn't exist in user's list return `400`
+* GET `api/notification-interval`:
+    
+    Sends back all intervals registered to this user. Respond with `200`
+* POST `api/notification-interval`:
+
+    Receives send/start/end time for the new interval, and create new interval for the requested user. Respond with `200`
+* PUT `api/notification-interval`:
+
+    Searches the given notification-interval with an id, and modifies it with the requested information. Respond with `200`
+* DELETE `api/notification-interfval`:
+
+    Searches the given notification-interval with an id, and deletes it from the user. Respond with `200`
+* GET `api/notification-in-interval/:interval_id`:
+
+    Quires all notifications that belong to the given interval, and sends them back. Respond with `200`
+
 
 ### Deployment Plan
 
@@ -453,3 +510,5 @@ We will test our user stories with Travis CI.
     * added more description for testing & implementation detail
 * Rev.0.4.1 2019-11-12
     * edited backend API to match current development status
+* Rev.0.5.0 2019-12-17
+    * edited backend API to match the final project specifications
