@@ -47,7 +47,7 @@ The description of each model is as follows
 
 ### View
 *Please zoom in on the image to see the details*. <br/><br/>
-<img src = "https://user-images.githubusercontent.com/40828573/67136767-0d958700-f266-11e9-9a32-f536491b33ae.png"  />
+<img src = "https://user-images.githubusercontent.com/40828573/71000375-93c33200-211e-11ea-9e1b-fa400d74fca9.png"  />
 
 <img src = "https://user-images.githubusercontent.com/40828573/67136780-3584ea80-f266-11e9-899b-61a7df0bda78.png" width ="740" height="640" />
 <br/><br/>
@@ -101,15 +101,24 @@ The description of each model is as follows
  * Shows pill image (uploaded by the user), manufacturer, expiration date, effects, cautions, and customized notification times.<br/><br/>
  
 #### 7. Notification Settings Page
- * Shows `Enable Notification` switch.
- * Shows `Set Notification Time Interval` timeline.
- * Clicking on the `+` circled button adds notification instance, and dragging the `bell` image adjusts notification time.
- * Shows `Kakao Talk Notification` switch. <br/><br/>
+ * Shows different Enable Notification switches.
+ * Shows Set Notification Time Interval timeline.
+ * Shows Set Individual Notification options for each of user's pills.
+ * Shows time pickers for choosing individual notification/ interval notification time.
+ * Clicking on the add button at interval/ individual notification respectively adds interval/ individual notification instance.
+ * Clicking on delete button at interval/ individual notification respectively deletes interval/ individual notification instance.
+ * Clicking on edit button at interval/ individual notification respectively edits interval/ individual notification instance.
+ * Clicking on save button at interval/ individual notification respectively saves interval/ individual notification instance. <br/><br/>
 
 #### 8. Account Settings Page
  * Shows input field for `Email`, `Password`, and `Name`.
  * Hitting on `Modify` saves modified user information.<br/><br/>
 
+#### 9. Telegram Setting Page
+ * Shows input boxes for users' Telegram account to hook up to their PillBox account. 
+ * Shows authentication token which is sent from Telegram PillBox chatbot.
+ * Clicking on save button will send authentication token back to PillBox page.
+ * Shows input box which users can fill in with received token.<br/><br/>
 
 ### Controller
 The following is a diagram of the relation between the frontend `view` and the backend `model`.
