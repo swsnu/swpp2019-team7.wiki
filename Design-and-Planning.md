@@ -62,22 +62,20 @@ The description of each model is as follows
 ![image](https://user-images.githubusercontent.com/38969914/71004887-f9ff8300-2125-11ea-8a72-a280c091c1f2.png)
  * Landing page for unregistered users. 
  * Users can either:
-     * Sign Up 
+     * Sign Up/In 
      * Or check out pill information by uploading an image.
  * Shows `Log In` and `Sign Up` buttons. 
  * Clicking on `Log In` button will redirect a user to Log In page.
  * Clicking on `Sign Up` button will redirect a user to Sign Up Page.
- * Shows `Camera box` that is used to take a picture of a user's pill labels. 
- * A user can also drag a pre-taken picture into the `Camera box`. Dragging an image will automatically start up the OCR program.
- * Clicking on `Upload` button will take a picture, and start up the OCR program.<br/><br/>
+ * Shows `Upload Widget` that is used to take a picture of a user's pill labels. 
+ * A user can also drag a pre-taken picture into the `Upload Widget`. Dragging an image will automatically start up the OCR program.
+ * Clicking on `Confirm` button will upload the picture to backend and start up the OCR program.<br/><br/>
 
 
-#### 2. Sign Up Page 
+#### 2. Sign Up/Log In Page 
  * Shows `e-mail address`, `password`, and `username` input fields that will be used to creating a new user account.
- * Shows Facebook, Google, or KakaoTalk authentication buttons. 
- * Clicking `Confirm` will redirect:
-     * an unregistered user coming in from hitting on the `Sign Up` button at the *Landing Page* to user's *My Pills Page*.<br/><br/>
-     * an unregistered user coming in from hitting on the `Save` button at the *Label Parsing Page* will redirect the user back to the *Label Parsing Page*.
+ * Login shows `email` and `password` to accept login authentication tries.
+ * Upon successful authentication, clicking `Log In`  or `Sign Up` will redirect users to `Dashboard(MyPills)`
 
 
 #### 3. Image Upload Page
@@ -87,24 +85,37 @@ The description of each model is as follows
 
 #### 4. Label Parsing Page
 ![image](https://user-images.githubusercontent.com/38969914/71005212-97f34d80-2126-11ea-8c1b-37942b4ed906.png)
+ ![image](https://user-images.githubusercontent.com/38969914/71006272-7004e980-2128-11ea-8e80-43e92eaa9a2c.png)
+
  * Shows the image uploaded by the user. 
  * Shows retrieved pill information. 
- * Shows `Save`, `Check Again`, and `Cancel` buttons:
-     * Hitting on `Save` will either show pop up asking to sign up in order to save pill information for an unregistered user, or redirect to user's page for a registered user. 
-     * Hitting on `Check Again` will redirect back to Image Upload Page.
-     * Hitting on `Cancel` will redirect a logged-in user back to the *My Pills Page*, whereas it will redirect an unregistered / logged-out user back to the *Image Upload Page*.<br/><br/>
+ * Shows `Save`, `Retry` on success, and `Custom pill`, `Cancel` buttons on failuer:
+     * Hitting on `Save` will save the pill to user's information and redirect to `Dashboard`(close Dialog)
+     * Hitting on `Retry` will reload the `Upload Widget`
+     * Hitting on `CustomPill` will redirect to `CustomPill` page
+     * Hitting on `Cancel` will redirect a logged-in user back to the *My Pills Page*, whereas it will redirect an unregistered / logged-out user back to the *Landing Page*.<br/><br/>
 
 #### 5. My Pills Page - Lading Page For Registered Users 
 ![image](https://user-images.githubusercontent.com/38969914/71004926-0aaff900-2126-11ea-9003-73f5eb616532.png)
- * Shows sidebar that can redirect a user to Account Setting, Notification Setting.
+ * Shows sidebar that can redirect a user to Account Setting, Notification Setting, Telegram Setting.
  * Shows pill items with pill image, pill name, and pill taking schedule. 
- * Show notification `on/off` switch at the top of page for all notifications.
- * Turning on notification `on/off` switch at the top of page will activate/deactivate notifications for all pill items.
  * Hitting on inidivual pill item will redirect user to Pill Detail Page.
  * Inidivual pill item can be deleted with `Delete` button.
- * Inidivual pill's notification can be activated or deactivated with the `on/off` switch.
- * Inidivual pill notification can be managed by clicking on `Manage` button.
- * A new pill item can be added by hitting on the Plus button that reads `Add Pills`. A user will be redirected to Image Upload Page.<br/><br/>
+ * A new pill item can be added by hitting on the Plus button that reads `Add By Photo`. A Dialog will appear with the UploadWidget
+ * A new pill item can be added without image by hitting on the Plus button that reads `Add Manually`. The User will be redirected to the Manually Add apge
+
+#### 5-1. Add Manually Page
+![image](https://user-images.githubusercontent.com/38969914/71006618-edc8f500-2128-11ea-88a9-8c6bc77898ba.png)
+* This page allows the user to search from the service's database without actually uploading a picture. 
+* The user can use the searchtab to search from the database and select the item (s)he wants to add. 
+* Upon clicking on confirm the user is redirected to `Dashboard(MyPills).
+
+#### 5-2. CustomPill Page
+![image](https://user-images.githubusercontent.com/38969914/71006518-c40fce00-2128-11ea-828a-5c734058fca6.png)
+
+* This page allows users whose pill photo failed the UploadWidget to add their own Pills
+* The user can record as much as (s)he can. Only the PillName filed is required. The rest is upto the user
+* When clicking on `Confirm` the user is redirected to `Dashboard`
 
 #### 6. Pill Detail Page
 ![image](https://user-images.githubusercontent.com/38969914/71005312-cc670980-2126-11ea-8cd7-a84fe3888387.png)
