@@ -4,7 +4,7 @@
 # PillBox
 ## 17/12/2019 ver 1.0
 ## System Architecture
-
+![Copy of Sprint2-Poster Archi](https://user-images.githubusercontent.com/38969914/71001835-7348a700-2121-11ea-92c3-7b606bccfab9.png)
 ![Copy of Sprint2-Poster ver](https://user-images.githubusercontent.com/38969914/70997899-59a36180-2119-11ea-9d4d-7ba699db8a80.png)
 
 ### Model
