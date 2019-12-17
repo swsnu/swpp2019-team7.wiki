@@ -10,8 +10,7 @@
 ### Model
 The following is a diagram of our backend models. The lines with circles at the end indicate a one to many relationship. Lines with an arrow to the end indicate a one-to-one relationship. We have marked the foreign keys along the lines. 
 
-
-<img src="https://user-images.githubusercontent.com/40828573/67138260-8c48ef00-f27b-11e9-81ed-8179e56a380a.png" />
+![Copy of Sprint2-Page-2](https://user-images.githubusercontent.com/38969914/71001644-0af9c580-2121-11ea-8597-b2722ebb00e3.png)
 
 The description of each model is as follows
 
@@ -20,13 +19,15 @@ The description of each model is as follows
 
 **Pill**
 * This model stores the published information of each supplement product. Each supplement product is represented uniquely in this model i.e. even if two users take the same supplement P, it will only be stored once in this model. 
+* CustomPills are inherited models of Pill class. If a user adds own custom pill, then it inherits Pill, but serves all functions of Pill
 * This model does not store user specific pill related parameters, such as 'The time user A will recieve a notification for pill P' Such data is stored in the `WebNotification` model.
 * Excluding the pill `id` each columns are fixed string value obtained from our Database.
+* The custom key is needed to see if a pill is a custom pill or not. This is necessary to show only database pills at `/manuallyadd` page.
 
-**Web Notificiation**
+**Notification & NotificationTime**
 * This model stores the notification setting of each pill, per each user. 
-* The `notificationTime` is a concatenated string of the time the user has set the notification to be sent. For example, if the user set the notification time as 8:00AM, 12:00 PM, and 16:00PM the stored string would be `{0800|1200|1600}`
-* `sendPillNotification` indicates whether the user wants to recieve notifications for this specific pill.
+* One `Notification` object stands for the notifications of a pill, for a specific user. 
+* One `NotificationTime` object describes the *time*  of one notification. That is, there are many `NotificationTime` objects per one `Notification` object. 
 
 **Notification Setting**
 * This model stores setting information related to the notification per each user. We divided this model with the `Users` model in order to match the separation in the frontend client and maintain clarity. 
@@ -35,15 +36,19 @@ The description of each model is as follows
 
 **Image**
 * This model stores the image taken by the user and processed at the OCR widget. 
-* The image stored is displayed on the `MyPill` list. 
+* The image stored is displayed on the `MyPill` and `PillDetail`
+* Pill registration starts with uploading an image to the background through `UploadWidget`. If registration successfully ends
+* We store the image with the `user` and `pill` foreignkey. We store many images for the same pill, because different users take different pictures of a single pill, and each user would want to see his/her own picture.
 
-**VisionAPILog**
-* This model stores logged information of the `VisionAPI` requests. 
-* When a user calls the `VisionAPI` without authentication, `user` field is left empty and is filled when the user goes through the authentication process. 
-* Each entry is automatically deleted if the user ends the session without going through `login/signup`. 
+** Telegram User**
+* This model stores the user's Telegram account information(endpoint of Telegram notification)
+* The `auth_key` indicates the authentication key that the Telegram Server uses to authenticate users
+* `chat_id` is used to identify the chat connection between the Telegram account and Telegram Bot, once authentication is complete
 
-**Session**
-* This model stores logged information of each session.
+**FCMDevice**
+* This model stores the user's Firebase token per each device(endpoint of Firebase notification)
+* If an notification has to be sent for a user, the device information is read from this object.
+* The model itslef is managed by Django External Plugin
 
 ### View
 *Please zoom in on the image to see the details*. <br/><br/>
