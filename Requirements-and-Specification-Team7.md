@@ -368,18 +368,18 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 	 Then nothing will happen
  ```
 
-3. KakaoTalk Notification
+3. Telegram Notification
     * Actors: Registered user
     * Precondition: The user has to be registered and logged in
     * Trigger: User clicks on the "Settings" button
     * Scenario:
-        1. Among other options, there is an option titled "KakaoTalk Notifications" and an on/off switch at the right
+        1. Among other options, there is an option titled "Telegram Notifications" and an on/off switch at the right
         2. __WHEN__ the switch is marked "on" __AND__ the user clicks on the switch  
             __THEN__ the switch is marked "off"
             __AND THEN__ notifications are sent through Major Feature 3
         3. __WHEN__ the switch is marked "off" __AND__ the user clicks on the switch
             __THEN__ the switch is marked "on"
-            __AND THEN__ Notifications are sent through the KakaoTalk API
+            __AND THEN__ Notifications are sent through the Telegram API
     * Exceptions:
 		1. __WHEN__ The user didn't register phone number __AND__ the switch is marked "off" __AND__ the user clicks the switch
         __THEN__ A popup appears with the message "Need to input phone number!"
@@ -387,7 +387,7 @@ We believe the above solutions will greatly lower barriers to entry of the appli
 		        __THEN__ The user is redirected to Minor Feature 2
 			* __OR WHEN__ the user clicks on "Cancel" from the popup
 		        __THEN__ The popup closes __AND__ nothing happens(switch is set to "off")  
-		2. __WHEN__ The switch is set to "on" __AND__ KakaoTalk notification send fails
+		2. __WHEN__ The switch is set to "on" __AND__ Telegram notification send fails
 			__THEN__ The switch is set to "off"
 			__AND THEN__ Notifications are sent through Feature 3.
 		4. __WHEN__ The user has never modified this option __THEN__ the default is set to "off"  
@@ -395,25 +395,25 @@ We believe the above solutions will greatly lower barriers to entry of the appli
   
 	 * Acceptance Test:
 ```
- Feature: Enable KakaoTalk Notifications
+ Feature: Enable Telegram Notifications
     As a PillBox user who registered my supplements
-    I want to receive notifications through KakaoTalk
+    I want to receive notifications through Telegram
     
  Scenario:
-    When the switch (next to "Enable KakaoTalk Notifications") is set to 'on'
+    When the switch (next to "Enable Telegram Notifications") is set to 'on'
     And the user clicks on 'off'
     Then the switch highlights 'off'
     And notifications will be sent through Chrome Notification
  
  Scenario:
-    When the switch (next to "Enable KakaoTalk Notifications") is set to 'off'
+    When the switch (next to "Enable Telegram Notifications") is set to 'off'
     And the user clicks on 'on'
     Then the switch highlights 'on'
-    And notifications will be sent through KakaoTalk Notification API
+    And notifications will be sent through Telegram Notification API
  
  Scenario:
     When the switch (next to "Enable Notifications") is set to 'on'
-    And the KakaoTalk Notification API fails to send
+    And the Telegram Notification API fails to send
     Then the switch highlights 'off'
     And notifications will be sent through Chrome Notification
     
@@ -604,3 +604,5 @@ User Interface mockup looks as following:
     * added iteration plan
 * Rev.0.1 2019-10-05
 	* Final version for Sprint 1
+* Rev.0.1.1 2019-12-15
+    * Modified Kakaotalk Notification to Telegram Feature, as dev-related decisions have changed
